@@ -62,7 +62,6 @@ const split = workNodes.findIndex(node => node.tagName === 'figure' && ++figureC
 if (split < 0) throw new Error('The two work stories could not be separated.');
 stories.nightwatch = workNodes.slice(1, split).map(serializeOuter).join('\n');
 stories.inssaei = workNodes.slice(split).map(serializeOuter).join('\n');
-stories.book = serialize(find(sourceDoc, node => attr(node, 'data-news') === 'book'));
 
 const sizes = new Map();
 for (const name of await readdir(resolve(root, 'images'))) {
@@ -225,7 +224,7 @@ remove(find(headerDoc, node => attr(node, 'id') === 'open-index'));
 walk(headerDoc, node => {
   const chapter = attr(node, 'data-chapter');
   if (chapter) {
-    const path = { artist: '/artist/', commissions: '/art-floors/', news: '/news/a-book-in-the-making/', contact: '/contact/' }[chapter] || '/#' + chapter;
+    const path = { artist: '/artist/', commissions: '/art-floors/', news: '/#news', contact: '/contact/' }[chapter] || '/#' + chapter;
     setAttr(node, 'href', path);
     removeAttr(node, 'data-chapter');
   }
@@ -252,10 +251,9 @@ for (const page of pages) {
     manifesto: [['/art-floors/#why', 'Why the work exists']],
     artist: [['/manifesto/', 'Read the manifesto']],
     inssaei: [['/art-floors/', 'Explore commissions'], ['/contact/', 'Begin a conversation']],
-    nightwatch: [['https://www.thenightwatchinwood.com/', 'Visit the artwork website ↗'], ['/news/a-book-in-the-making/', 'A book in the making']],
+    nightwatch: [['https://www.thenightwatchinwood.com/', 'Visit the artwork website ↗']],
     commissions: [['/work/inssaei/', 'Explore INSSAEI'], ['/contact/', 'Begin a conversation']],
     uwfl: [['https://app.unitedwoodfloorlayers.com/', 'Explore United Wood Floor Layers ↗']],
-    book: [['/work/the-night-watch-in-wood/', 'Read the artwork’s story']],
   }[page.key] || [];
   if (related.length) appendHtml(content, `<nav class="reader-related" aria-label="Related stories">${related.map(([href, label]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${escape(label)}</a>`).join('')}</nav>`);
   normalizeImages(content, true);

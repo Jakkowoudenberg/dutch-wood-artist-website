@@ -18,7 +18,7 @@ const clean = value => value.replace(/\s+/g, ' ').trim();
 const source = parse(await read(resolve(root, 'index.html')));
 const sitemap = await read(resolve(out, 'sitemap.xml'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 11, 'The gallery and all ten stories must be in the sitemap.');
+assert.equal(urls.length, 10, 'The gallery and all nine stories must be in the sitemap.');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs.');
 const documents = new Map();
 const titles = new Set(), descriptions = new Set();
@@ -77,7 +77,7 @@ for (const [path, doc] of documents) {
 const home = documents.get('/');
 assert.equal(clean(text(all(source, node => node.tagName === 'main')[0])), clean(text(all(home, node => node.tagName === 'main')[0])), 'The gallery copy changed.');
 const storyLinks = all(home, node => attr(node, 'data-story'));
-assert(storyLinks.length >= 12);
+assert(storyLinks.length >= 11);
 assert(storyLinks.every(node => node.tagName === 'a' && attr(node, 'href').startsWith('/')));
 const routeData = JSON.parse(text(all(home, node => attr(node, 'id') === 'story-paths')[0]));
 assert.equal(routeData.why, '/art-floors/#why');

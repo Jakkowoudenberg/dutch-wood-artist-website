@@ -11,3 +11,8 @@
 /jakko-os/terms/* /privacy#business-use 301!
 /jakko-os/* /privacy#business-tools 301!
 /jakko-os /privacy#business-tools 301!
+
+# Retired news item "A book in the making": now the Between Doors book page.
+/news/a-book-in-the-making     /between-doors/  301!
+/news/a-book-in-the-making/    /between-doors/  301!
+/news/a-book-in-the-making/*   /between-doors/  301!

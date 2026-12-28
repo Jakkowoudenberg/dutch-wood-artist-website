@@ -5,14 +5,13 @@
     var indexDialog=document.getElementById('index-dialog'),archive=document.getElementById('original-stories').content;
     var current=0,currentStory=null,readerPushed=false,skipCloseHistory=false,opener=null,scrollTimer,programmaticUntil=0;
     var positions=new Map(),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var titles={book:'A book in the making',manifesto:'Manifesto',why:'Why',inssaei:'INSSAEI',nightwatch:'The Night Watch in Wood',artist:'The artist',commissions:'Commissions',uwfl:'United Wood Floor Layers',gemikigai:'Gemikigai', 'between-doors':'Between Doors',contact:'Get in touch','inssaei-photos':'INSSAEI · Photographs'};
+    var titles={manifesto:'Manifesto',why:'Why',inssaei:'INSSAEI',nightwatch:'The Night Watch in Wood',artist:'The artist',commissions:'Commissions',uwfl:'United Wood Floor Layers',gemikigai:'Gemikigai', 'between-doors':'Between Doors',contact:'Get in touch','inssaei-photos':'INSSAEI · Photographs'};
     var tabs={manifesto:'Manifesto',why:'Why',artist:'The Artist',commissions:'Commissions',uwfl:'UWFL project',gemikigai:'Gemikigai','between-doors':'Between Doors',contact:'Contact'};
     var storyPathsNode=document.getElementById('story-paths'),storyPaths=storyPathsNode?JSON.parse(storyPathsNode.textContent):{};
     var storyNodes={};
     Object.keys(tabs).forEach(function(key){var source=archive.querySelector('[data-tab="'+tabs[key]+'"] .col');storyNodes[key]=source?Array.from(source.childNodes):[];});
     var works=archive.querySelector('[data-tab="Works"] .col'),nodes=Array.from(works.children),figureCount=0,split=nodes.findIndex(function(node){if(node.tagName==='FIGURE')figureCount++;return figureCount===2;});
     storyNodes.nightwatch=nodes.slice(1,split);storyNodes.inssaei=nodes.slice(split);
-    storyNodes.book=Array.from(document.getElementById('news-stories').content.querySelector('[data-news="book"]').childNodes);
     function baseHash(){return '#'+chapters[current].id;}
     function setState(i){
       current=Math.max(0,Math.min(chapters.length-1,i));

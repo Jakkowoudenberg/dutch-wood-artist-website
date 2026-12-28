@@ -95,18 +95,6 @@
     "type": "page"
   },
   {
-    "key": "book",
-    "path": "/news/a-book-in-the-making/",
-    "chapter": "news",
-    "label": "A book in the making",
-    "title": "A Book in the Making — News from Jakko Woudenberg",
-    "description": "Jakko Woudenberg is developing a book about The Night Watch in Wood, his journey from craftsman to artist, and the making of the work. A studio update.",
-    "image": "/images/Foto_NWFA_met_sponsors_Orlando.jpg",
-    "imageAlt": "The Night Watch in Wood on display at the NWFA Convention in Orlando",
-    "promote": "h3",
-    "type": "article"
-  },
-  {
     "key": "contact",
     "path": "/contact/",
     "chapter": "contact",
