@@ -69,7 +69,7 @@ for (const [path, doc] of documents) {
     assert(href, 'A link is missing its destination: ' + path);
     if (!href.startsWith('/') && !href.startsWith('#')) continue;
     const target = new URL(href, origin + path);
-    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html' || ['/between-doors', '/between-doors/', '/nl/between-doors/', '/nl/privacy.html'].includes(target.pathname)) { await access(resolve(out, '.' + target.pathname)); continue; }
+    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html' || ['/between-doors', '/between-doors/', '/nl/between-doors', '/nl/between-doors/', '/nl/privacy.html'].includes(target.pathname)) { await access(resolve(out, '.' + target.pathname)); continue; }
     const targetDoc = documents.get(target.pathname);
     assert(targetDoc, 'Unknown internal link: ' + href);
     if (target.hash) assert(all(targetDoc, node => attr(node, 'id') === decodeURIComponent(target.hash.slice(1))).length, 'Missing anchor: ' + href);
