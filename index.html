@@ -145,6 +145,15 @@
 
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
     .privacy-link{display:block;width:fit-content;font-size:10px;line-height:1.4;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.privacy-link:hover{color:var(--ink)}
+  
+    /* Between Doors in het hoofdmenu */
+    .nav-link.nav-book{color:var(--ink);font-weight:500;letter-spacing:.08em}
+    .mobile-book-link{display:none}
+    @media(max-width:760px),(max-width:900px) and (orientation:portrait){.mobile-book-link{display:inline-flex;align-items:center;min-height:40px;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--ink);padding:8px 0 6px;border-bottom:1px solid var(--gold);white-space:nowrap}}
+    @media(max-width:380px){.mobile-book-link{font-size:10px;letter-spacing:.04em}}
+    /* Homepage op mobiel: logo, Between Doors, Index en Get in touch passen samen in de header */
+    @media(max-width:480px){body:not(.story-page) .site-header{padding:0 14px;gap:10px}body:not(.story-page) .header-actions{gap:10px}body:not(.story-page) .contact-button{padding:10px 9px}body:not(.story-page) .mobile-book-link{font-size:10px;letter-spacing:.04em}}
+    @media(max-width:340px){body:not(.story-page) .site-header{padding:0 10px;gap:8px}body:not(.story-page) .header-actions{gap:8px}body:not(.story-page) .brand-logo{--mark-width:76px}body:not(.story-page) .index-toggle{font-size:0;gap:0}body:not(.story-page) .index-toggle svg{width:22px;height:22px}}
   </style>
 </head>
 <body>
@@ -156,8 +165,9 @@
       <a class="nav-link" href="#commissions" data-chapter="commissions" data-group="commissions">Commissions</a>
       <a class="nav-link" href="#projects" data-chapter="projects" data-group="projects">Projects</a>
       <a class="nav-link" href="#news" data-chapter="news" data-group="news">News</a>
+      <a class="nav-link nav-book" href="/between-doors">Between Doors</a>
     </nav>
-    <div class="header-actions"><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><a class="contact-button" href="#contact" data-chapter="contact">Get in touch</a></div>
+    <div class="header-actions"><a class="mobile-book-link" href="/between-doors">Between Doors</a><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><a class="contact-button" href="#contact" data-chapter="contact">Get in touch</a></div>
   </header>
   <main class="gallery" id="gallery" aria-label="Explore the work. Swipe horizontally or use the chapter arrows.">
     <section class="chapter" id="introduction" aria-labelledby="title-introduction" data-label="Introduction" data-group="introduction">

@@ -50,7 +50,6 @@ for (const url of urls) {
     new Script(await read(resolve(out, '.' + src)));
   }
   assert.equal(all(doc, node => node.attrs?.some(item => /^on/i.test(item.name) || /^javascript:/i.test(item.value)), true).length, 0, 'Inline event handlers and JavaScript URLs are not allowed.');
-  assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'The site no longer accepts form submissions.');
   if (path !== '/') {
     assert.equal(all(doc, node => node.tagName === 'template').length, 0, 'Story text must be in the initial HTML.');
     assert(clean(text(one(node => node.tagName === 'article'))).length > 100);
@@ -69,7 +68,7 @@ for (const [path, doc] of documents) {
     assert(href, 'A link is missing its destination: ' + path);
     if (!href.startsWith('/') && !href.startsWith('#')) continue;
     const target = new URL(href, origin + path);
-    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html') { await access(resolve(out, '.' + target.pathname)); continue; }
+    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html' || target.pathname === '/between-doors') { await access(resolve(out, '.' + target.pathname)); continue; }
     const targetDoc = documents.get(target.pathname);
     assert(targetDoc, 'Unknown internal link: ' + href);
     if (target.hash) assert(all(targetDoc, node => attr(node, 'id') === decodeURIComponent(target.hash.slice(1))).length, 'Missing anchor: ' + href);
@@ -90,7 +89,7 @@ const contact = documents.get('/contact/');
 assert.deepEqual(all(contact, node => (attr(node, 'class') || '').split(' ').includes('contact-method')).map(node => [clean(text(node)), attr(node, 'href')]), [['Call', 'tel:+31643060097'], ['WhatsApp', 'https://wa.me/31643060097'], ['Send email', 'mailto:info@dutchwoodartist.com']]);
 assert(!text(all(contact, node => node.tagName === 'article')[0]).includes('info@'), 'The email address must not be visible.');
 const headers = await read(resolve(out, '_headers'));
-assert(headers.includes("script-src 'self';") && headers.includes("script-src-attr 'none';") && headers.includes("connect-src 'none';") && headers.includes("form-action 'none';"));
+assert(headers.includes("script-src 'self';") && headers.includes("script-src-attr 'none';") && headers.includes("connect-src 'none';") && headers.includes("form-action 'self';"));
 assert(!headers.includes('api.anthropic.com'));
 assert(!(await read(resolve(root, 'package-lock.json'))).includes('@anthropic-ai/'));
 const redirects = await read(resolve(out, '_redirects'));
@@ -102,3 +101,32 @@ await assert.rejects(access(resolve(root, 'netlify/functions/chat.js')), { code:
 assert.equal(await read(resolve(out, 'googlef0d31f940bfa34d2.html')), await read(resolve(root, 'googlef0d31f940bfa34d2.html')));
 assert((await read(resolve(out, 'robots.txt'))).includes('Sitemap: ' + origin + '/sitemap.xml'));
 console.log(`Checked ${urls.length} crawlable pages, ${archiveText.length} preserved text blocks, internal links, image dimensions, schema, security policy, retired features and contact actions.`);
+// Between Doors book page: static pages copied by the build, with the approved pre-order form.
+for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.html']) {
+  const html = await read(resolve(out, '.' + path));
+  const doc = parse(html);
+  assert.equal(all(doc, node => node.tagName === 'script', true).length, 0, 'No scripts on the Between Doors pages.');
+  assert.equal(all(doc, node => node.attrs?.some(item => /^on/i.test(item.name) || /^javascript:/i.test(item.value)), true).length, 0, 'Inline event handlers are not allowed.');
+  assert(!/preview-bar|preview-bedankt|preview-only|PREVIEW —|nog niet gepubliceerd/i.test(html), 'Preview remnants on ' + path);
+  const header = all(doc, node => node.tagName === 'header')[0];
+  assert(all(header, node => node.tagName === 'a' && attr(node, 'href') === '/between-doors').length >= 2, 'Between Doors missing from header: ' + path);
+  for (const image of all(doc, node => node.tagName === 'img')) await access(resolve(out, '.' + attr(image, 'src')));
+}
+{
+  const doc = parse(await read(resolve(out, 'between-doors/index.html')));
+  const forms = all(doc, node => node.tagName === 'form');
+  assert.equal(forms.length, 1);
+  const form = forms[0];
+  assert.equal(attr(form, 'name'), 'between-doors-voorverkoop');
+  assert(form.attrs.some(item => item.name === 'data-netlify'));
+  assert.equal(attr(form, 'netlify-honeypot'), 'bot-field');
+  assert.equal(attr(form, 'action'), '/between-doors/bedankt');
+  assert(all(doc, node => node.tagName === 'img' && attr(node, 'src') === '/images/between-doors-cover.jpg').length === 1);
+}
+for (const url of urls) {
+  const doc = documents.get(new URL(url).pathname);
+  const header = all(doc, node => node.tagName === 'header' && (attr(node, 'class') || '').includes('site-header'))[0];
+  assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === '/between-doors').length >= 2, 'Between Doors missing from the main navigation: ' + url);
+  assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'Only the Between Doors page accepts form submissions.');
+}
+console.log('Checked the Between Doors book page, thank-you page and main navigation.');
