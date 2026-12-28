@@ -170,6 +170,17 @@
       .reserveer{margin-top:36px;padding-top:40px}
     }
     @media(max-width:380px){.mobile-book-link{font-size:10px;letter-spacing:.04em}.header-actions{gap:12px}}
+  
+    /* Paginapijlen zoals de onderbalk van de homepage */
+    .page-nav{border-top:1px solid var(--line);padding:18px max(24px,3.4vw);display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .page-nav .page-nav-label{display:flex;align-items:center;gap:18px;font-size:10px;color:var(--muted)}
+    .page-nav .page-nav-label span:first-child{color:var(--ink);letter-spacing:.1em}
+    .page-nav .direction-hint{font-size:9px;color:var(--muted);letter-spacing:.02em;margin-right:14px}
+    .page-nav .footer-controls{display:flex;gap:9px;align-items:center}
+    .page-nav .arrow{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+    .page-nav .arrow:hover{background:#e8dfd2}
+    .page-nav .arrow svg{width:20px;height:20px}
+    @media(max-width:760px){.page-nav{padding:14px 20px;gap:12px}.page-nav .page-nav-label{gap:10px;font-size:9px}.page-nav .direction-hint{display:none}.page-nav .footer-controls{gap:6px}.page-nav .arrow{width:39px;height:39px}}
   </style>
 </head>
 <body>
@@ -182,9 +193,9 @@
       <a class="nav-link" href="/art-floors/">Commissions</a>
       <a class="nav-link" href="/#projects">Projects</a>
       <a class="nav-link" href="/#news">News</a>
-      <a class="nav-link nav-book" href="/between-doors" aria-current="page">Between Doors</a>
+      <a class="nav-link nav-book" href="/between-doors" aria-current="page">Book</a>
     </nav>
-    <div class="header-actions"><a class="mobile-book-link" href="/between-doors" aria-current="page">Between Doors</a><a class="contact-button" href="/contact/">Get in touch</a></div>
+    <div class="header-actions"><a class="mobile-book-link" href="/between-doors" aria-current="page">Book</a><a class="contact-button" href="/contact/">Get in touch</a></div>
   </header>
 
   <main class="book-shell" id="inhoud">
@@ -310,6 +321,11 @@
     </div>
     </section>
   </main>
+
+  <nav class="page-nav" aria-label="Vorige en volgende pagina">
+    <div class="page-nav-label"><span>Book</span><span>Between Doors</span></div>
+    <div class="footer-controls"><span class="direction-hint">Explore at your own pace</span><a class="arrow" href="/#news" aria-label="Vorige: News" rel="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></a><a class="arrow" href="/#contact" aria-label="Volgende: Contact" rel="next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+  </nav>
 
   <footer class="story-footer">
     <nav aria-label="Explore Dutch Wood Artist">
