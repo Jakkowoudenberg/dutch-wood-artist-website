@@ -6,9 +6,9 @@
     var current=0,currentStory=null,readerPushed=false,skipCloseHistory=false,opener=null,scrollTimer,programmaticUntil=0;
     var positions=new Map(),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
     var nl=document.documentElement.lang==='nl';
-    var titles={manifesto:'Manifesto',why:'Why',inssaei:'INSSAEI',nightwatch:'The Night Watch in Wood',artist:'The artist',commissions:'Commissions',uwfl:'United Wood Floor Layers',gemikigai:'Gemikigai', 'between-doors':'Between Doors',contact:'Get in touch','inssaei-photos':'INSSAEI · Photographs'};
+    var titles={manifesto:'Manifesto',why:'Why',inssaei:'INSSAEI',nightwatch:'The Night Watch in Wood',artist:'The artist',commissions:'Commissions',uwfl:'United Wood Floor Layers',gemikigai:'Gemikigai', 'between-doors':'Between Doors','six-human-needs':'Six Human Needs',contact:'Get in touch','inssaei-photos':'INSSAEI · Photographs'};
     if(nl){titles.manifesto='Manifest';titles.why='Waarom';titles.nightwatch='De Nachtwacht in Hout';titles.artist='De kunstenaar';titles.commissions='Opdrachten';titles.contact='Contact';titles['inssaei-photos']='INSSAEI · Foto’s';}
-    var tabs={manifesto:'Manifesto',why:'Why',artist:'The Artist',commissions:'Commissions',uwfl:'UWFL project',gemikigai:'Gemikigai','between-doors':'Between Doors',contact:'Contact'};
+    var tabs={manifesto:'Manifesto',why:'Why',artist:'The Artist',commissions:'Commissions',uwfl:'UWFL project',gemikigai:'Gemikigai','between-doors':'Between Doors','six-human-needs':'Six Human Needs',contact:'Contact'};
     var storyPathsNode=document.getElementById('story-paths'),storyPaths=storyPathsNode?JSON.parse(storyPathsNode.textContent):{};
     var storyNodes={};
     Object.keys(tabs).forEach(function(key){var source=archive.querySelector('[data-tab="'+tabs[key]+'"] .col');storyNodes[key]=source?Array.from(source.childNodes):[];});

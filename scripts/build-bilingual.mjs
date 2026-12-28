@@ -23,6 +23,7 @@ const pairs = [
   ['/projects/united-wood-floor-layers/', '/nl/projects/united-wood-floor-layers/'],
   ['/projects/between-doors/', '/nl/projects/between-doors/'],
   ['/projects/gemikigai/', '/nl/projects/gemikigai/'],
+  ['/projects/six-human-needs/', '/nl/projects/six-human-needs/'],
   ['/contact/', '/nl/contact/'],
   ['/between-doors/', '/nl/between-doors/'],
   ['/between-doors/thank-you/', '/nl/between-doors/bedankt/'],

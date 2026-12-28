@@ -95,6 +95,18 @@
     "type": "page"
   },
   {
+    "key": "six-human-needs",
+    "path": "/nl/projects/six-human-needs/",
+    "chapter": "projects",
+    "label": "Six Human Needs",
+    "title": "Six Human Needs — Een concept in ontwikkeling | Dutch Wood Artist",
+    "description": "Six Human Needs is een ruimtelijk houtkunstconcept in ontwikkeling van Dutch Wood Artist, Jakko Woudenberg, dat zekerheid, variatie, betekenis, verbondenheid, groei en bijdrage vertaalt in hout.",
+    "image": "/images/six-human-needs.jpg",
+    "imageAlt": "Six Human Needs conceptbeeld",
+    "promote": "h2",
+    "type": "page"
+  },
+  {
     "key": "contact",
     "path": "/nl/contact/",
     "chapter": "contact",

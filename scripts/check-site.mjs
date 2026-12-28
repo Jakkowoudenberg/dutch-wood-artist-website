@@ -19,7 +19,7 @@ const clean = value => value.replace(/\s+/g, ' ').trim();
 const source = parse(await read(resolve(root, 'index.html')));
 const sitemap = await read(resolve(out, 'sitemap.xml'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 20, 'The gallery, all nine stories and the book page must be in the sitemap, in English and Dutch.');
+assert.equal(urls.length, 22, 'The gallery, all nine stories and the book page must be in the sitemap, in English and Dutch.');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs.');
 const documents = new Map();
 const titles = new Set(), descriptions = new Set();
@@ -141,7 +141,7 @@ console.log('Checked the Between Doors book page, thank-you page and main naviga
     ['/', '/nl/'], ['/art-floors/', '/nl/art-floors/'], ['/work/inssaei/', '/nl/work/inssaei/'],
     ['/work/the-night-watch-in-wood/', '/nl/work/the-night-watch-in-wood/'], ['/artist/', '/nl/artist/'], ['/manifesto/', '/nl/manifesto/'],
     ['/projects/united-wood-floor-layers/', '/nl/projects/united-wood-floor-layers/'], ['/projects/between-doors/', '/nl/projects/between-doors/'],
-    ['/projects/gemikigai/', '/nl/projects/gemikigai/'], ['/contact/', '/nl/contact/'], ['/between-doors/', '/nl/between-doors/'],
+    ['/projects/gemikigai/', '/nl/projects/gemikigai/'], ['/projects/six-human-needs/', '/nl/projects/six-human-needs/'], ['/contact/', '/nl/contact/'], ['/between-doors/', '/nl/between-doors/'],
     ['/between-doors/thank-you/', '/nl/between-doors/bedankt/'], ['/privacy.html', '/nl/privacy.html'],
   ];
   const fileFor = path => path.endsWith('.html') ? resolve(out, '.' + path) : resolve(out, '.' + path, 'index.html');
