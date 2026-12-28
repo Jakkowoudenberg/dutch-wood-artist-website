@@ -263,7 +263,7 @@ for (const page of pages) {
     commissions: [['/work/inssaei/', t('Explore INSSAEI', 'Ontdek INSSAEI')], ['/contact/', t('Begin a conversation', 'Begin een gesprek')]],
     uwfl: [['https://app.unitedwoodfloorlayers.com/', t('Explore United Wood Floor Layers ↗', 'Ontdek United Wood Floor Layers ↗')]],
   }[page.key] || []).map(([href, label]) => [local(href), label]);
-  if (related.length) appendHtml(content, `<nav class="reader-related" aria-label="Related stories">${related.map(([href, label]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${escape(label)}</a>`).join('')}</nav>`);
+  if (related.length) appendHtml(content, `<nav class="reader-related" aria-label="${t('Related stories', 'Gerelateerde verhalen')}">${related.map(([href, label]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${escape(label)}</a>`).join('')}</nav>`);
   normalizeImages(content, true);
   if (findAll(content, node => node.tagName === 'h1').length !== 1) throw new Error('Expected one article heading for ' + page.key);
   const doc = parse(source);

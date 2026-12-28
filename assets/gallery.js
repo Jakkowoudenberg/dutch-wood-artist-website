@@ -76,15 +76,6 @@
       var dot=document.createElement('button');dot.type='button';dot.className='chapter-dot';dot.setAttribute('aria-label',(nl?'Ga naar ':'Go to ')+ch.dataset.label);dot.addEventListener('click',function(){navigate(i,true,true);});document.getElementById('chapter-dots').appendChild(dot);
       var entry=document.createElement('button'),num=document.createElement('span');entry.type='button';num.textContent=String(i+1).padStart(2,'0');entry.append(num,document.createTextNode(ch.dataset.label));entry.addEventListener('click',function(){navigate(i,true,true);});document.getElementById('index-list').appendChild(entry);
     });
-    // Book / Boek is a separate page, not a gallery chapter: add it to the Index after News.
-    (function(){
-      var list=document.getElementById('index-list'),book=document.createElement('a'),num=document.createElement('span');
-      book.className='index-book';book.href=nl?'/nl/between-doors/':'/between-doors/';
-      num.textContent='';num.setAttribute('aria-hidden','true');
-      book.append(num,document.createTextNode(nl?'Boek':'Book'));
-      var contact=list.children[chapters.findIndex(function(ch){return ch.id==='contact';})];
-      if(contact)list.insertBefore(book,contact);else list.appendChild(book);
-    })();
     document.addEventListener('click',function(e){
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var nativeLink=e.target.closest('a');if(nativeLink&&(nativeLink.target==='_blank'||nativeLink.hasAttribute('download')))return;

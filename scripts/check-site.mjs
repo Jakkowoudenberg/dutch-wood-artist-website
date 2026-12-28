@@ -1,3 +1,4 @@
+function htmlIncludesMobileBook(header) { return all(header, node => node.tagName === 'a' && (attr(node, 'class') || '').split(/\s+/).includes('mobile-book-link')).length > 0; }
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
@@ -121,13 +122,15 @@ for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.h
   assert(form.attrs.some(item => item.name === 'data-netlify'));
   assert.equal(attr(form, 'netlify-honeypot'), 'bot-field');
   assert.equal(attr(form, 'action'), '/between-doors/thank-you/');
-  assert(all(doc, node => node.tagName === 'img' && attr(node, 'src') === '/images/between-doors-cover.jpg').length === 1);
+  assert(all(doc, node => node.tagName === 'img' && attr(node, 'src') === '/images/between-doors-cover-en.jpg').length === 1);
 }
 for (const url of urls) {
   const doc = documents.get(new URL(url).pathname);
   const header = all(doc, node => node.tagName === 'header' && (attr(node, 'class') || '').includes('site-header'))[0];
-  const bookHref = new URL(url).pathname.startsWith('/nl/') ? '/nl/between-doors/' : '/between-doors';
-  assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === bookHref).length >= 2, 'Between Doors missing from the main navigation: ' + url);
+  const path = new URL(url).pathname;
+  const bookHref = path === '/' || path === '/nl/' ? '#book' : (path.startsWith('/nl/') ? '/nl/#book' : '/#book');
+  assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === bookHref).length >= 1, 'Book chapter missing from the main navigation: ' + url);
+  assert(!htmlIncludesMobileBook(header), 'Mobile Book link should not sit next to Index: ' + url);
   assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'Only the Between Doors page accepts form submissions.');
 }
 console.log('Checked the Between Doors book page, thank-you page and main navigation.');

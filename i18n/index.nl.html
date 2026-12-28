@@ -163,6 +163,12 @@
     .lang-switch span{color:var(--line)}
     @media(max-width:760px),(max-width:900px) and (orientation:portrait){.lang-switch{font-size:10px;gap:4px}}
     @media(max-width:480px){body:not(.story-page) .lang-switch{gap:3px}}
+  
+    .book-frame{background:#e9e1d5;display:flex;align-items:center;justify-content:center;padding:18px 22px}
+    .book-frame>img{width:auto;height:100%;max-width:100%;object-fit:contain;box-shadow:0 22px 40px -18px #2c1d0f73, 0 6px 14px -8px #2c1d0f40}
+    .book-price{font-family:var(--serif);font-size:clamp(22px,2vw,30px);font-weight:300;margin-top:18px;letter-spacing:-.02em}
+    .book-price small{font-family:var(--sans, Inter, sans-serif);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-left:6px}
+    @media(max-width:760px),(max-width:900px) and (orientation:portrait){.book-frame{padding:10px 12px;min-height:0}.book-frame>img{max-height:100%}}
   </style>
 </head>
 <body>
@@ -174,9 +180,9 @@
       <a class="nav-link" href="#commissions" data-chapter="commissions" data-group="commissions">Opdrachten</a>
       <a class="nav-link" href="#projects" data-chapter="projects" data-group="projects">Projecten</a>
       <a class="nav-link" href="#news" data-chapter="news" data-group="news">Nieuws</a>
-      <a class="nav-link nav-book" href="/nl/between-doors/">Boek</a>
+      <a class="nav-link nav-book" href="#book" data-chapter="book" data-group="book">Boek</a>
     </nav>
-    <div class="header-actions"><a class="mobile-book-link" href="/nl/between-doors/">Boek</a><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><nav class="lang-switch" aria-label="Taal"><a href="/" hreflang="en" lang="en">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl" aria-current="true">NL</a></nav><a class="contact-button" href="#contact" data-chapter="contact">Contact</a></div>
+    <div class="header-actions"><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><nav class="lang-switch" aria-label="Taal"><a href="/" hreflang="en" lang="en">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl" aria-current="true">NL</a></nav><a class="contact-button" href="#contact" data-chapter="contact">Contact</a></div>
   </header>
   <main class="gallery" id="gallery" aria-label="Ontdek het werk. Veeg horizontaal of gebruik de pijlen.">
     <section class="chapter" id="introduction" aria-labelledby="title-introduction" data-label="Introductie" data-group="introduction">
@@ -204,6 +210,9 @@
     <section class="chapter" id="news" aria-labelledby="title-news" data-label="Nieuws" data-group="news" inert>
       <div class="chapter-inner news-inner"><div class="copy"><p class="eyebrow">Nieuws</p><h2 id="title-news">Uit het atelier.</h2><p class="intro-text">Tentoonstellingen, projecten en werk in uitvoering.</p></div></div>
     </section>
+        <section class="chapter" id="book" aria-labelledby="title-book" data-label="Boek" data-group="book" inert>
+      <div class="chapter-inner"><div class="copy"><p class="eyebrow">Het boek · Voorverkoop</p><h2 id="title-book">Between Doors</h2><p class="subline">Van meesterparketteur naar kunstenaar</p><p class="intro-text">Het persoonlijke verhaal van Jakko Woudenberg: hoe het ambacht van hout, kleur, patroon en legrichting een taal werd om verhalen te vertellen. Met het vijf jaar durende avontuur rond De Nachtwacht in Hout, en alles wat zich onderweg afspeelde.</p><p class="book-price">€ 29,95 <small>(excl. verzendkosten)</small></p><div class="actions"><a class="primary-link" href="/nl/between-doors/">Reserveer vrijblijvend</a></div></div><figure class="art-frame book-frame"><img src="/images/between-doors-cover.jpg" alt="Omslag van het boek Between Doors van Jakko Woudenberg" width="1200" height="1704" loading="lazy"></figure></div>
+    </section>
     <section class="chapter" id="contact" aria-labelledby="title-contact" data-label="Contact" data-group="contact" inert>
       <div class="chapter-inner contact-inner"><div class="copy"><p class="eyebrow">Contact</p><h2 class="long-title" id="title-contact">Laten we praten over jouw ruimte.</h2><p class="intro-text">Elke opdracht begint met een gesprek over wat een ruimte moet dragen en wat mensen er zouden moeten voelen.</p></div><div class="contact-details"><p class="eyebrow">Jakko Woudenberg · Dutch Wood Artist®</p><p class="contact-loc">Schagen, Nederland</p><div class="contact-methods">
           <a class="contact-method" href="tel:+31643060097"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span>Bellen</span></a>
@@ -212,7 +221,7 @@
         </div></div></div>
     </section>
   </main>
-  <footer class="gallery-footer"><div class="footer-label"><span class="count" id="chapter-count">01 / 08</span><div><span class="chapter-name" id="chapter-name">Introductie</span><span class="mobile-hint">Veeg om te ontdekken · Open een verhaal om te lezen</span><a class="privacy-link" href="/nl/privacy.html" lang="nl">Privacyverklaring</a></div></div><nav class="chapter-dots" id="chapter-dots" aria-label="Kies een hoofdstuk"></nav><div class="footer-controls"><span class="direction-hint">Ontdek op je eigen tempo</span><button class="arrow" id="previous" aria-label="Vorig hoofdstuk" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button><button class="arrow" id="next" aria-label="Volgend hoofdstuk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></footer>
+  <footer class="gallery-footer"><div class="footer-label"><span class="count" id="chapter-count">01 / 09</span><div><span class="chapter-name" id="chapter-name">Introductie</span><span class="mobile-hint">Veeg om te ontdekken · Open een verhaal om te lezen</span><a class="privacy-link" href="/nl/privacy.html" lang="nl">Privacyverklaring</a></div></div><nav class="chapter-dots" id="chapter-dots" aria-label="Kies een hoofdstuk"></nav><div class="footer-controls"><span class="direction-hint">Ontdek op je eigen tempo</span><button class="arrow" id="previous" aria-label="Vorig hoofdstuk" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button><button class="arrow" id="next" aria-label="Volgend hoofdstuk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div></footer>
   <div class="sr-only" role="status" aria-live="polite" id="chapter-status"></div>
   <dialog class="reader" id="reader" aria-labelledby="reader-title"><header class="reader-header"><div><p class="reader-kicker">Dutch Wood Artist · Het verhaal</p><h2 id="reader-title"></h2></div><button class="close-button" id="close-reader" aria-label="Verhaal sluiten en terug naar de galerij">Terug naar het werk <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header><div class="reader-scroll" id="reader-scroll"><article class="reader-content" id="reader-content"></article></div></dialog>
   <dialog class="index-dialog" id="index-dialog" aria-labelledby="index-title"><header class="reader-header"><div><p class="reader-kicker">Dutch Wood Artist</p><h2 id="index-title">Kies je hoofdstuk</h2></div><button class="close-button" id="close-index" aria-label="Index sluiten">Sluiten <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header><nav class="index-list" id="index-list" aria-label="Alle hoofdstukken"></nav></dialog>
