@@ -154,6 +154,20 @@
     /* Homepage op mobiel: logo, Between Doors, Index en Get in touch passen samen in de header */
     @media(max-width:480px){body:not(.story-page) .site-header{padding:0 14px;gap:10px}body:not(.story-page) .header-actions{gap:10px}body:not(.story-page) .contact-button{padding:10px 9px}body:not(.story-page) .mobile-book-link{font-size:10px;letter-spacing:.04em}}
     @media(max-width:340px){body:not(.story-page) .site-header{padding:0 10px;gap:8px}body:not(.story-page) .header-actions{gap:8px}body:not(.story-page) .brand-logo{--mark-width:76px}body:not(.story-page) .index-toggle{font-size:0;gap:0}body:not(.story-page) .index-toggle svg{width:22px;height:22px}}
+  
+    /* Taalwissel EN / NL */
+    .lang-switch{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;flex:none}
+    .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:22px;padding:4px 1px}
+    .lang-switch a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+    .lang-switch a:hover{color:var(--ink)}
+    .lang-switch span{color:var(--line)}
+    @media(max-width:760px),(max-width:900px) and (orientation:portrait){.lang-switch{font-size:10px;gap:4px}}
+    @media(max-width:480px){body:not(.story-page) .lang-switch{gap:3px}}
+  
+    /* Boek/Book in de Index */
+    .index-list a.index-book{display:flex;align-items:center;gap:24px;width:100%;text-align:left;padding:19px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px;font-weight:300}
+    .index-list a.index-book span{min-width:1.4em}
+    @media(max-width:760px),(max-width:900px) and (orientation:portrait){.index-list a.index-book{font-size:25px}}
   </style>
 </head>
 <body>
@@ -167,7 +181,7 @@
       <a class="nav-link" href="#news" data-chapter="news" data-group="news">News</a>
       <a class="nav-link nav-book" href="/between-doors">Book</a>
     </nav>
-    <div class="header-actions"><a class="mobile-book-link" href="/between-doors">Book</a><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><a class="contact-button" href="#contact" data-chapter="contact">Get in touch</a></div>
+    <div class="header-actions"><a class="mobile-book-link" href="/between-doors">Book</a><button class="index-toggle" id="open-index" aria-haspopup="dialog">Index <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><nav class="lang-switch" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="/nl/" hreflang="nl" lang="nl">NL</a></nav><a class="contact-button" href="#contact" data-chapter="contact">Get in touch</a></div>
   </header>
   <main class="gallery" id="gallery" aria-label="Explore the work. Swipe horizontally or use the chapter arrows.">
     <section class="chapter" id="introduction" aria-labelledby="title-introduction" data-label="Introduction" data-group="introduction">

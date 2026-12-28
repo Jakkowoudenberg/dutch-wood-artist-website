@@ -5,7 +5,9 @@
     var indexDialog=document.getElementById('index-dialog'),archive=document.getElementById('original-stories').content;
     var current=0,currentStory=null,readerPushed=false,skipCloseHistory=false,opener=null,scrollTimer,programmaticUntil=0;
     var positions=new Map(),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var nl=document.documentElement.lang==='nl';
     var titles={manifesto:'Manifesto',why:'Why',inssaei:'INSSAEI',nightwatch:'The Night Watch in Wood',artist:'The artist',commissions:'Commissions',uwfl:'United Wood Floor Layers',gemikigai:'Gemikigai', 'between-doors':'Between Doors',contact:'Get in touch','inssaei-photos':'INSSAEI · Photographs'};
+    if(nl){titles.manifesto='Manifest';titles.why='Waarom';titles.nightwatch='De Nachtwacht in Hout';titles.artist='De kunstenaar';titles.commissions='Opdrachten';titles.contact='Contact';titles['inssaei-photos']='INSSAEI · Foto’s';}
     var tabs={manifesto:'Manifesto',why:'Why',artist:'The Artist',commissions:'Commissions',uwfl:'UWFL project',gemikigai:'Gemikigai','between-doors':'Between Doors',contact:'Contact'};
     var storyPathsNode=document.getElementById('story-paths'),storyPaths=storyPathsNode?JSON.parse(storyPathsNode.textContent):{};
     var storyNodes={};
@@ -21,7 +23,7 @@
       document.getElementById('previous').disabled=current===0;document.getElementById('next').disabled=current===chapters.length-1;
       document.querySelectorAll('.chapter-dot').forEach(function(dot,j){if(j===current)dot.setAttribute('aria-current','page');else dot.removeAttribute('aria-current');});
       document.querySelectorAll('.nav-link').forEach(function(link){if(link.dataset.group===chapters[current].dataset.group)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
-      document.getElementById('chapter-status').textContent='Chapter '+(current+1)+' of '+chapters.length+': '+chapters[current].dataset.label;
+      document.getElementById('chapter-status').textContent=(nl?'Hoofdstuk ':'Chapter ')+(current+1)+(nl?' van ':' of ')+chapters.length+': '+chapters[current].dataset.label;
     }
     function navigate(i,push,smooth){
       i=Math.max(0,Math.min(chapters.length-1,i));setState(i);programmaticUntil=Date.now()+900;
@@ -33,18 +35,18 @@
     function fillStory(key){
       readerContent.replaceChildren();
       if(key==='inssaei-photos'){
-        var intro=document.createElement('p');intro.className='eyebrow';intro.textContent='INSSAEI · Krinkels HQ, Breda';readerContent.appendChild(intro);
-        ['03','04','01','05','06','07'].forEach(function(n){var figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');img.src='images/Krinkels_'+n+'_Robbert_Vogtlander.jpg';img.alt='INSSAEI at Krinkels, photograph '+n;img.loading='lazy';caption.textContent='© Robbert Vogtlander';figure.append(img,caption);readerContent.appendChild(figure);});
+        var intro=document.createElement('p');intro.className='eyebrow';intro.textContent=nl?'INSSAEI · Hoofdkantoor Krinkels, Breda':'INSSAEI · Krinkels HQ, Breda';readerContent.appendChild(intro);
+        ['03','04','01','05','06','07'].forEach(function(n){var figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');img.src='/images/Krinkels_'+n+'_Robbert_Vogtlander.jpg';img.alt=(nl?'INSSAEI bij Krinkels, foto ':'INSSAEI at Krinkels, photograph ')+n;img.loading='lazy';caption.textContent='© Robbert Vogtlander';figure.append(img,caption);readerContent.appendChild(figure);});
       }else{(storyNodes[key]||[]).forEach(function(node){readerContent.appendChild(node.cloneNode(true));});}
       readerContent.querySelectorAll('img').forEach(function(img){img.loading='lazy';});
       var related=document.createElement('div');related.className='reader-related';
-      if(key==='manifesto')relatedButton(related,'why','Why the work exists');
-      if(key==='artist'||key==='why')relatedButton(related,'manifesto','Read the manifesto');
-      if(key==='inssaei')relatedButton(related,'inssaei-photos','View all photographs');
-      if(key==='inssaei-photos')relatedButton(related,'inssaei','Read the INSSAEI story');
-      if(key==='commissions')relatedButton(related,'contact','Begin a conversation');
-      if(key==='uwfl'){var link=document.createElement('a');link.href='https://app.unitedwoodfloorlayers.com/';link.target='_blank';link.rel='noopener';link.textContent='Explore United Wood Floor Layers ↗';related.appendChild(link);}
-      if(key==='nightwatch'){var link=document.createElement('a');link.href='https://www.thenightwatchinwood.com';link.target='_blank';link.rel='noopener';link.textContent='Visit the artwork website ↗';related.appendChild(link);}
+      if(key==='manifesto')relatedButton(related,'why',nl?'Waarom het werk bestaat':'Why the work exists');
+      if(key==='artist'||key==='why')relatedButton(related,'manifesto',nl?'Lees het manifest':'Read the manifesto');
+      if(key==='inssaei')relatedButton(related,'inssaei-photos',nl?'Bekijk alle foto’s':'View all photographs');
+      if(key==='inssaei-photos')relatedButton(related,'inssaei',nl?'Lees het verhaal van INSSAEI':'Read the INSSAEI story');
+      if(key==='commissions')relatedButton(related,'contact',nl?'Begin een gesprek':'Begin a conversation');
+      if(key==='uwfl'){var link=document.createElement('a');link.href='https://app.unitedwoodfloorlayers.com/';link.target='_blank';link.rel='noopener';link.textContent=nl?'Ontdek United Wood Floor Layers ↗':'Explore United Wood Floor Layers ↗';related.appendChild(link);}
+      if(key==='nightwatch'){var link=document.createElement('a');link.href='https://www.thenightwatchinwood.com';link.target='_blank';link.rel='noopener';link.textContent=nl?'Bezoek de website van het kunstwerk ↗':'Visit the artwork website ↗';related.appendChild(link);}
       if(related.children.length)readerContent.appendChild(related);
     }
     function openStory(key,push){
@@ -71,9 +73,18 @@
       else if(reader.open){skipCloseHistory=true;reader.close();}
     }
     chapters.forEach(function(ch,i){
-      var dot=document.createElement('button');dot.type='button';dot.className='chapter-dot';dot.setAttribute('aria-label','Go to '+ch.dataset.label);dot.addEventListener('click',function(){navigate(i,true,true);});document.getElementById('chapter-dots').appendChild(dot);
+      var dot=document.createElement('button');dot.type='button';dot.className='chapter-dot';dot.setAttribute('aria-label',(nl?'Ga naar ':'Go to ')+ch.dataset.label);dot.addEventListener('click',function(){navigate(i,true,true);});document.getElementById('chapter-dots').appendChild(dot);
       var entry=document.createElement('button'),num=document.createElement('span');entry.type='button';num.textContent=String(i+1).padStart(2,'0');entry.append(num,document.createTextNode(ch.dataset.label));entry.addEventListener('click',function(){navigate(i,true,true);});document.getElementById('index-list').appendChild(entry);
     });
+    // Book / Boek is a separate page, not a gallery chapter: add it to the Index after News.
+    (function(){
+      var list=document.getElementById('index-list'),book=document.createElement('a'),num=document.createElement('span');
+      book.className='index-book';book.href=nl?'/nl/between-doors/':'/between-doors/';
+      num.textContent='';num.setAttribute('aria-hidden','true');
+      book.append(num,document.createTextNode(nl?'Boek':'Book'));
+      var contact=list.children[chapters.findIndex(function(ch){return ch.id==='contact';})];
+      if(contact)list.insertBefore(book,contact);else list.appendChild(book);
+    })();
     document.addEventListener('click',function(e){
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var nativeLink=e.target.closest('a');if(nativeLink&&(nativeLink.target==='_blank'||nativeLink.hasAttribute('download')))return;
@@ -111,5 +122,6 @@
     window.addEventListener('resize',resizeGallery,{passive:true});
     window.addEventListener('pageshow',resizeGallery,{passive:true});
     if(viewport)viewport.addEventListener('resize',resizeGallery,{passive:true});
+    document.querySelectorAll('.lang-switch a').forEach(function(link){link.addEventListener('click',function(){if(location.hash)link.href=link.getAttribute('href').split('#')[0]+location.hash;});});
     window.addEventListener('popstate',applyRoute);window.addEventListener('hashchange',applyRoute);applyRoute();
   })();

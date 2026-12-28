@@ -1,0 +1,200 @@
+import re, sys, json
+src = 'index.html'
+s = open(src, encoding='utf8').read()
+
+T = {
+'Artist · Schagen, NL': 'Kunstenaar · Schagen, NL',
+'Work': 'Werk',
+'The artist': 'De kunstenaar',
+'Commissions': 'Opdrachten',
+'Projects': 'Projecten',
+'News': 'Nieuws',
+'Book': 'Boek',
+'Get in touch': 'Neem contact op',
+'Wood is my medium.': 'Hout is mijn medium.',
+'The human journey is my subject.': 'De menselijke reis is mijn onderwerp.',
+'Every art floor has a reason why it exists.': 'Elke kunstvloer heeft een reden waarom hij bestaat.',
+'Explore the work': 'Ontdek het werk',
+'Read the manifesto': 'Lees het manifest',
+'Selected work · An art floor': 'Geselecteerd werk · Een kunstvloer',
+'Growth made visible.': 'Groei zichtbaar gemaakt.',
+'Ring by ring.': 'Ring voor ring.',
+'Year by year.': 'Jaar na jaar.',
+'with Paul de Ruiter Architecten': 'met Paul de Ruiter Architecten',
+'Read the story': 'Lees het verhaal',
+'View the photographs': 'Bekijk de foto’s',
+'Old Icelandic for intuition.': 'Oud-IJslands voor intuïtie.',
+'Selected work · A stage for people': 'Geselecteerd werk · Een podium voor mensen',
+'The Night Watch in Wood': 'De Nachtwacht in Hout',
+'From a distance, you recognise the masterpiece. Up close, you discover the craftsmanship behind it.': 'Van een afstand herken je het meesterwerk. Van dichtbij ontdek je het vakmanschap erachter.',
+'195,000 pixels · 52 wood species · 4 years': '195.000 pixels · 52 houtsoorten · 4 jaar',
+'Visit the artwork website ↗': 'Bezoek de website van het kunstwerk ↗',
+'I find the meaning while making.': 'Ik vind de betekenis al makend.',
+"I don't move from A to B. I begin with an image or a question that catches my interest.": 'Ik ga niet van A naar B. Ik begin met een beeld of een vraag die mijn interesse wekt.',
+'Meet the artist': 'Maak kennis met de kunstenaar',
+'Dutch Wood Artist · The maker': 'Dutch Wood Artist · De maker',
+'For architects, interior designers &amp; commissioners': 'Voor architecten, interieurontwerpers &amp; opdrachtgevers',
+'Your story, in the ground you stand on.': 'Jouw verhaal, in de grond waarop je staat.',
+'You bring a place, a question, or simply the feeling that something here should be unrepeatable.': 'Jij brengt een plek mee, een vraag, of gewoon het gevoel dat iets hier onherhaalbaar moet zijn.',
+'Begin a conversation': 'Begin een gesprek',
+'Explore commissions': 'Ontdek de opdrachten',
+'Projects &amp; ideas': 'Projecten &amp; ideeën',
+'One continuous story.': 'Eén doorlopend verhaal.',
+'My work is not a collection of separate artworks.': 'Mijn werk is geen verzameling losse kunstwerken.',
+'The movement · Pay it forward': 'De beweging · Pay it forward',
+'Project in development': 'Project in ontwikkeling',
+'Concept in development': 'Concept in ontwikkeling',
+'From the studio.': 'Uit het atelier.',
+'Exhibitions, projects and work in progress.': 'Tentoonstellingen, projecten en werk in uitvoering.',
+'Let’s talk about your space.': 'Laten we praten over jouw ruimte.',
+'Every commission begins with a conversation about what a space should hold, and what it should make people feel.': 'Elke opdracht begint met een gesprek over wat een ruimte moet dragen en wat mensen er zouden moeten voelen.',
+'Schagen, The Netherlands': 'Schagen, Nederland',
+'Call': 'Bellen',
+'Send email': 'E-mail',
+'Introduction': 'Introductie',
+'Swipe to explore · Open a story to read': 'Veeg om te ontdekken · Open een verhaal om te lezen',
+'Explore at your own pace': 'Ontdek op je eigen tempo',
+'Dutch Wood Artist · The story': 'Dutch Wood Artist · Het verhaal',
+'Back to the work': 'Terug naar het werk',
+'Choose your chapter': 'Kies je hoofdstuk',
+'Close': 'Sluiten',
+'Not a floor. A': 'Geen vloer. Een',
+'monument': 'monument',
+'in wood — made once, for one place on earth.': 'in hout — één keer gemaakt, voor één plek op aarde.',
+'Monumental art floors for buildings that refuse to be ordinary. Award-winning. International. One commission at a time.': 'Monumentale kunstvloeren voor gebouwen die weigeren gewoon te zijn. Bekroond. Internationaal. Eén opdracht tegelijk.',
+'Manifesto': 'Manifest',
+'Every person carries a story.': 'Ieder mens draagt een verhaal.',
+'Like the rings of a tree, our experiences shape who we become. Every choice changes our path. Every encounter leaves a mark. Some people step into the light, while others remain unseen. Along the way we discover that true growth is not measured by what we achieve, but by what we pass on to others.': 'Zoals de ringen van een boom vormen onze ervaringen wie we worden. Elke keuze verandert ons pad. Elke ontmoeting laat een spoor na. Sommige mensen stappen in het licht, terwijl anderen ongezien blijven. Onderweg ontdekken we dat echte groei niet wordt afgemeten aan wat we bereiken, maar aan wat we doorgeven aan anderen.',
+'It is one continuous story about what it means to be human.': 'Het is één doorlopend verhaal over wat het betekent om mens te zijn.',
+'From Tree Rings, to The Night Watch and Show Yourself, to United Wood Floor Layers – Pay It Forward, Between Doors, and Gemikigai—each project is a new chapter in the same journey.': 'Van Tree Rings, via The Night Watch en Show Yourself, naar United Wood Floor Layers – Pay It Forward, Between Doors en Gemikigai — elk project is een nieuw hoofdstuk in dezelfde reis.',
+'I don’t create art to provide answers.': 'Ik maak geen kunst om antwoorden te geven.',
+'I create art to ask questions.': 'Ik maak kunst om vragen te stellen.',
+'Questions about identity.': 'Vragen over identiteit.',
+'About visibility.': 'Over zichtbaarheid.',
+'About courage.': 'Over moed.',
+'About connection.': 'Over verbinding.',
+'About legacy.': 'Over wat we nalaten.',
+'About purpose.': 'Over zin.',
+'Why': 'Waarom',
+"I don't make floors to fill a space. Each work starts from an idea. Something about the place, the people who'll stand on it, the story a building wants to tell. It means something, and it keeps meaning long after it's laid. It's why no two are alike, and why a space that holds one is never quite the same again. It gives a space a soul.": 'Ik maak geen vloeren om een ruimte te vullen. Elk werk begint bij een idee. Iets van de plek, van de mensen die erop zullen staan, van het verhaal dat een gebouw wil vertellen. Het betekent iets, en het blijft betekenis houden, lang nadat het gelegd is. Daarom zijn er geen twee gelijk, en daarom is een ruimte met zo’n vloer nooit meer helemaal dezelfde. Het geeft een ruimte een ziel.',
+'The Work · each one, one of one': 'Het werk · elk stuk één van één',
+'NWFA Convention, Orlando 2026, with part of the sponsors who made it possible to bring The Night Watch in Wood to the United States.': 'NWFA Convention, Orlando 2026, met een deel van de sponsors die het mogelijk maakten om De Nachtwacht in Hout naar de Verenigde Staten te brengen.',
+"Created by Jakko Woudenberg, The Night Watch in Wood is a monumental contemporary interpretation of Rembrandt's iconic masterpiece. Every pixel individually selected and placed by hand, cut diagonally from face grain wood to reveal the grain at its most expressive.": 'De Nachtwacht in Hout, gemaakt door Jakko Woudenberg, is een monumentale, eigentijdse interpretatie van Rembrandts iconische meesterwerk. Elke pixel is met de hand uitgekozen en gelegd, en diagonaal uit dosse gezaagd hout gesneden, zodat de tekening van het hout op zijn sterkst naar voren komt.',
+'Measuring 535 × 425 × 18 cm, the artwork occupies more than 20 square metres. Its modular construction allows both horizontal and vertical exhibition. Presented horizontally, it becomes a stage — an artwork that can be performed on, spoken from, and stood upon.': 'Het kunstwerk meet 535 × 425 × 18 cm en beslaat meer dan 20 vierkante meter. Door de modulaire opbouw kan het zowel horizontaal als verticaal worden tentoongesteld. Horizontaal wordt het een podium — een kunstwerk waarop gespeeld en gestaan kan worden, en van waaraf gesproken kan worden.',
+"Unlike the original in the Rijksmuseum, which was cut down on all four sides in 1715 to fit its new location in Amsterdam's Town Hall, The Night Watch in Wood shows the complete composition as Rembrandt intended it.": 'Anders dan het origineel in het Rijksmuseum, dat in 1715 aan alle vier de zijden werd ingekort om in zijn nieuwe plek in het stadhuis van Amsterdam te passen, toont De Nachtwacht in Hout de complete compositie zoals Rembrandt die bedoelde.',
+"More than a tribute, it tells two stories at once — Rembrandt's masterpiece and Jakko's perspective on it. About connection, craftsmanship, creativity, adventure, and the universal human desire to be seen. From a distance, you recognise the masterpiece. Up close, you discover the craftsmanship behind it.": 'Meer dan een eerbetoon vertelt het twee verhalen tegelijk — Rembrandts meesterwerk en Jakko’s blik daarop. Over verbinding, vakmanschap, creativiteit, avontuur en het universele menselijke verlangen om gezien te worden. Van een afstand herken je het meesterwerk. Van dichtbij ontdek je het vakmanschap erachter.',
+'Exhibited at Station Amstel, Amsterdam · WorldSkills the Finals, NL · NWFA Convention, Orlando, USA': 'Tentoonstellingen: Station Amstel, Amsterdam · WorldSkills the Finals, NL · NWFA Convention, Orlando, VS',
+'Old Icelandic for intuition · Krinkels HQ, Breda · with Paul de Ruiter Architecten': 'Oud-IJslands voor intuïtie · Hoofdkantoor Krinkels, Breda · met Paul de Ruiter Architecten',
+'Created for the headquarters of Krinkels in collaboration with Paul de Ruiter Architects, INSSAEI transforms the story of a company into something you can walk across.': 'INSSAEI is gemaakt voor het hoofdkantoor van Krinkels, in samenwerking met Paul de Ruiter Architects, en maakt van het verhaal van een bedrijf iets waar je overheen kunt lopen.',
+"Each growth ring represents a year in Krinkels' existence. Together, they form a living timeline of ambition, setbacks, achievements and renewal.": 'Elke groeiring staat voor een jaar in het bestaan van Krinkels. Samen vormen ze een levende tijdlijn van ambitie, tegenslagen, prestaties en vernieuwing.',
+'Because growth is never a straight line. It expands, season after season, shaped by challenges, decisions and the people who leave their mark along the way.': 'Want groei is nooit een rechte lijn. Hij breidt zich uit, seizoen na seizoen, gevormd door uitdagingen, beslissingen en de mensen die onderweg hun sporen nalaten.',
+'Named after the Old Icelandic word for intuition, INSSAEI is a reminder that the most meaningful creations do not emerge from calculations alone. They begin with the courage to trust what cannot yet be explained.': 'INSSAEI is vernoemd naar het Oud-IJslandse woord voor intuïtie en herinnert eraan dat de meest betekenisvolle creaties niet alleen uit berekeningen ontstaan. Ze beginnen met de moed om te vertrouwen op wat nog niet te verklaren is.',
+'Vakwerk Awards, category &amp; overall winner, NL 2020 · WFB Design Awards, Best Stair &amp; Best Commercial Floor, USA 2020 · CFJ Awards, Best International, UK 2021': 'Vakwerk Awards, categoriewinnaar &amp; overall winnaar, NL 2020 · WFB Design Awards, Best Stair &amp; Best Commercial Floor, VS 2020 · CFJ Awards, Best International, VK 2021',
+'The Artist': 'De kunstenaar',
+"“I don't move from A to B. I begin with an image or a question that catches my interest. I find the meaning while making.”": '“Ik ga niet van A naar B. Ik begin met een beeld of een vraag die mijn interesse wekt. Ik vind de betekenis al makend.”',
+'Artist Statement': 'Artist statement',
+'I don’t make floors. I make monuments in wood — each built for a single place, and never made again. Every piece is cut and placed by hand, over months and sometimes years. It is not made to decorate a room, but to outlast it.': 'Ik maak geen vloeren. Ik maak monumenten in hout — elk gebouwd voor één plek, en nooit opnieuw gemaakt. Elk stuk wordt met de hand gezaagd en gelegd, maandenlang en soms jarenlang. Het is niet gemaakt om een ruimte te versieren, maar om haar te overleven.',
+'Artist Bio': 'Biografie',
+'Jakko Woudenberg is a Dutch master parquet craftsman and monumental artist, based in Schagen, the Netherlands, and a member of the Dutch Guild of Parquet Layers.': 'Jakko Woudenberg is een Nederlandse meesterparketteur en monumentaal kunstenaar, gevestigd in Schagen, en lid van het Gilde van Parketteurs.',
+'For decades he practised parquet as a trade. Since 2019 he has been on a mission to pull it into the art world — not because it sounds good, but because he believes an art form lies hidden inside the craft. INSSAEI and The Night Watch in Wood are his proof: the latter a monumental reconstruction of Rembrandt’s masterpiece built from 195,000 hand-cut wooden pixels across 52 species of wood, including the sections cut away from the original in 1715.': 'Tientallen jaren beoefende hij het parket als ambacht. Sinds 2019 heeft hij een missie: het naar de kunstwereld brengen — niet omdat dat goed klinkt, maar omdat hij gelooft dat er in het ambacht een kunstvorm verborgen ligt. INSSAEI en De Nachtwacht in Hout zijn zijn bewijs: dat laatste een monumentale reconstructie van Rembrandts meesterwerk, opgebouwd uit 195.000 met de hand gesneden houten pixels in 52 houtsoorten, inclusief de delen die in 1715 van het origineel werden afgesneden.',
+'His work has been exhibited internationally, from Amsterdam to Orlando, and recognised with the Vakwerk Award, the WFB Design Award and the CFJ Award. He works only on commission, each piece conceived for a specific site and purpose.': 'Zijn werk is internationaal tentoongesteld, van Amsterdam tot Orlando, en bekroond met de Vakwerk Award, de WFB Design Award en de CFJ Award. Hij werkt alleen in opdracht, en elk stuk wordt bedacht voor een specifieke plek en een specifiek doel.',
+'He believes craft dies when it is kept to yourself. Through United Wood Floor Layers — Pay It Forward, he shares his knowledge freely: with the next generation, with colleagues, with anyone willing to learn.': 'Hij gelooft dat een ambacht sterft als je het voor jezelf houdt. Via United Wood Floor Layers — Pay It Forward deelt hij zijn kennis vrijelijk: met de volgende generatie, met collega’s, met iedereen die wil leren.',
+'For Architects, Interior Designers &amp; Commissioners': 'Voor architecten, interieurontwerpers &amp; opdrachtgevers',
+'You can buy any expensive floor in the world. You cannot buy one that is only yours.': 'Je kunt elke dure vloer ter wereld kopen. Je kunt er geen kopen die alleen van jou is.',
+'Everything expensive is for sale. What I make is not. It does not exist until I make it for you. Once it exists, it belongs to one place on earth, forever. This is not a product. It is a decision.': 'Alles wat duur is, is te koop. Wat ik maak niet. Het bestaat pas als ik het voor jou maak. En als het er eenmaal is, hoort het voor altijd bij één plek op aarde. Dit is geen product. Het is een beslissing.',
+'A design floor': 'Een designvloer',
+'Made to fit a space and make it beautiful. It serves the room and it can be repeated endlessly, in a thousand buildings at once, because it carries no story of its own.': 'Gemaakt om in een ruimte te passen en die mooi te maken. Hij dient de ruimte en kan eindeloos worden herhaald, in duizend gebouwen tegelijk, omdat hij geen eigen verhaal draagt.',
+'Decoration · repeatable': 'Decoratie · herhaalbaar',
+'An art floor': 'Een kunstvloer',
+'Begins with a why. It tells a story and moves something in the person standing on it. And because that story belongs to one place and one moment, it can never be repeated, never reproduced.': 'Begint met een waarom. Hij vertelt een verhaal en raakt iets in de mens die erop staat. En omdat dat verhaal bij één plek en één moment hoort, kan hij nooit worden herhaald, nooit worden gereproduceerd.',
+'Meaning · one of one': 'Betekenis · één van één',
+'A design floor can be repeated. This cannot. That is the difference between decoration and art.': 'Een designvloer kan worden herhaald. Deze niet. Dat is het verschil tussen decoratie en kunst.',
+'Your story, in the ground you stand on': 'Jouw verhaal, in de grond waarop je staat',
+'A building comes alive through its floor. I make that floor tell your story — woven into the wood itself, the way INSSAEI carries one ring for every year a company has existed. It keeps telling that story, every day, long after I am gone.': 'Een gebouw komt tot leven door zijn vloer. Ik laat die vloer jouw verhaal vertellen — verweven in het hout zelf, zoals INSSAEI één ring draagt voor elk jaar dat een bedrijf bestaat. Hij blijft dat verhaal vertellen, elke dag, lang nadat ik er niet meer ben.',
+'A place no one forgets': 'Een plek die niemand vergeet',
+'A space that holds a Dutch Wood Artist floor is no longer one of many. It becomes the reason people visit, photograph, and remember. Not a purchase. A landmark.': 'Een ruimte met een vloer van Dutch Wood Artist is niet langer één van de vele. Hij wordt de reden waarom mensen komen, fotograferen en het zich herinneren. Geen aankoop. Een herkenningspunt.',
+'The vision, not just the craft': 'De visie, niet alleen het ambacht',
+'Skilled hands exist. I work alongside them. What is rare is the rest: imagining what has never been made, the nerve to begin without knowing the way, and building a story through the process itself. That is where my work begins, and it cannot be copied.': 'Vaardige handen zijn er. Ik werk met ze samen. Wat zeldzaam is, is de rest: je iets voorstellen wat nog nooit gemaakt is, de durf om te beginnen zonder de weg te kennen, en een verhaal opbouwen in het proces zelf. Daar begint mijn werk, en dat is niet te kopiëren.',
+'Yours alone, forever': 'Alleen van jou, voor altijd',
+'Every work is born from a single, unrepeatable moment. Conceived for your space, shaped to its lines, and made once. It will never be repeated, never reproduced, never found anywhere else on earth.': 'Elk werk wordt geboren uit één enkel, onherhaalbaar moment. Bedacht voor jouw ruimte, gevormd naar haar lijnen, en één keer gemaakt. Het wordt nooit herhaald, nooit gereproduceerd, en is nergens anders op aarde te vinden.',
+'A category of one': 'Een categorie van één',
+'I work in a field of one.': 'Ik werk in een vakgebied van één.',
+"I don't fit the categories, and I stopped trying to. Not a floor layer, not a designer, not quite a gallery artist. What I make sits somewhere of its own. Monumental, walkable artworks in solid wood, each one starting from a why instead of a pattern. There's nothing to compare it to, and that's the point. The work stands on its own.": 'Ik pas niet in de categorieën, en ik ben gestopt met proberen. Geen vloerlegger, geen ontwerper, niet helemaal een galeriekunstenaar. Wat ik maak heeft een eigen plek. Monumentale, beloopbare kunstwerken in massief hout, die elk beginnen bij een waarom in plaats van bij een patroon. Er is niets om het mee te vergelijken, en dat is juist de bedoeling. Het werk staat op zichzelf.',
+'It also means you do not need to know how this works before you begin. You bring a place, a question, or simply the feeling that something here should be unrepeatable. The rest is mine to carry.': 'Het betekent ook dat je niet hoeft te weten hoe dit werkt voordat je begint. Jij brengt een plek mee, een vraag, of gewoon het gevoel dat iets hier onherhaalbaar moet zijn. De rest neem ik op me.',
+'We begin with a why': 'We beginnen met een waarom',
+'You tell me about the place. What it is, what it should hold, what you want people to feel the moment they walk in. No brief required. Just honesty about what matters.': 'Jij vertelt me over de plek. Wat het is, wat het moet dragen, wat je wilt dat mensen voelen op het moment dat ze binnenkomen. Geen briefing nodig. Alleen eerlijkheid over wat ertoe doet.',
+'I find the form': 'Ik vind de vorm',
+'I translate that into a vision. Shaped to your space, your light, your story. You see exactly where it is going before a single piece of wood is cut. No surprises.': 'Ik vertaal dat naar een visie. Gevormd naar jouw ruimte, jouw licht, jouw verhaal. Je ziet precies waar het naartoe gaat voordat er één stuk hout is gezaagd. Geen verrassingen.',
+'It is made, once': 'Het wordt gemaakt, één keer',
+'Built by hand, from solid wood. Most commissions take between three and twelve months. When it is finished, it is yours alone, permanently.': 'Met de hand gebouwd, van massief hout. De meeste opdrachten duren tussen de drie en twaalf maanden. Als het klaar is, is het alleen van jou, voorgoed.',
+'Trusted by architects including Paul de Ruiter. Built for headquarters, museums and private spaces that understand the difference between a floor and a statement.': 'Vertrouwd door architecten als Paul de Ruiter. Gemaakt voor hoofdkantoren, musea en privéwoningen die het verschil begrijpen tussen een vloer en een statement.',
+'The Movement': 'De beweging',
+'A worldwide movement Jakko founded to connect craftspeople across borders. Every participant creates a panel and commits to helping three others. No ego, no money. Just skill, passed forward. Because the best things in craft were never built alone.': 'Een wereldwijde beweging die Jakko oprichtte om vakmensen over grenzen heen te verbinden. Elke deelnemer maakt een paneel en verbindt zich eraan om drie anderen te helpen. Geen ego, geen geld. Alleen vakmanschap, doorgegeven. Want de mooiste dingen in het ambacht zijn nooit alleen gemaakt.',
+'Concept · in development': 'Concept · in ontwikkeling',
+'Gemikigai® by Dutch Wood Artist': 'Gemikigai® van Dutch Wood Artist',
+'is the Japanese philosophy of finding your reason for being.': 'is de Japanse filosofie van het vinden van je reden van bestaan.',
+'is the ancient Chinese art of creating harmony between people and their space. Gemikigai brings both into the floor beneath your feet.': 'is de oude Chinese kunst van het scheppen van harmonie tussen mensen en hun ruimte. Gemikigai brengt beide samen in de vloer onder je voeten.',
+'“We spend so much time trying to choose the right door, that we forget to pay attention to who we become while standing between them.”': '“We zijn zo veel tijd bezig met het kiezen van de juiste deur, dat we vergeten aandacht te hebben voor wie we worden terwijl we ertussenin staan.”',
+}
+
+A = {
+ 'aria-label="Dutch Wood Artist®, introduction"': 'aria-label="Dutch Wood Artist®, introductie"',
+ 'aria-label="Main navigation"': 'aria-label="Hoofdnavigatie"',
+ 'aria-label="Explore the work. Swipe horizontally or use the chapter arrows."': 'aria-label="Ontdek het werk. Veeg horizontaal of gebruik de pijlen."',
+ 'data-label="Introduction"': 'data-label="Introductie"',
+ 'data-label="The Night Watch in Wood"': 'data-label="De Nachtwacht in Hout"',
+ 'data-label="The artist"': 'data-label="De kunstenaar"',
+ 'data-label="Commissions"': 'data-label="Opdrachten"',
+ 'data-label="Projects & ideas"': 'data-label="Projecten &amp; ideeën"',
+ 'data-label="News"': 'data-label="Nieuws"',
+ 'aria-label="Discover United Wood Floor Layers"': 'aria-label="Ontdek United Wood Floor Layers"',
+ 'aria-label="Discover Between Doors"': 'aria-label="Ontdek Between Doors"',
+ 'aria-label="Discover Gemikigai"': 'aria-label="Ontdek Gemikigai"',
+ 'aria-label="Choose a chapter"': 'aria-label="Kies een hoofdstuk"',
+ 'aria-label="Previous chapter"': 'aria-label="Vorig hoofdstuk"',
+ 'aria-label="Next chapter"': 'aria-label="Volgend hoofdstuk"',
+ 'aria-label="Close story and return to the gallery"': 'aria-label="Verhaal sluiten en terug naar de galerij"',
+ 'aria-label="Close index"': 'aria-label="Index sluiten"',
+ 'aria-label="All chapters"': 'aria-label="Alle hoofdstukken"',
+ 'alt="INSSAEI: the wooden growth rings around the tree at Krinkels in Breda"': 'alt="INSSAEI: de houten groeiringen rond de boom bij Krinkels in Breda"',
+ 'alt="The INSSAEI art floor and sculptural wooden staircase at Krinkels"': 'alt="De kunstvloer INSSAEI en de sculpturale houten trap bij Krinkels"',
+ 'alt="The Night Watch in Wood with Jakko and its supporters in Orlando"': 'alt="De Nachtwacht in Hout met Jakko en zijn supporters in Orlando"',
+ 'alt="Jakko Woudenberg working with wood and The Night Watch"': 'alt="Jakko Woudenberg aan het werk met hout en De Nachtwacht"',
+ 'alt="The architectural setting of the INSSAEI commission"': 'alt="De architectonische omgeving van de opdracht INSSAEI"',
+ 'alt="Between Doors concept image"': 'alt="Conceptbeeld van Between Doors"',
+ 'alt="Monumental wooden art floor"': 'alt="Monumentale houten kunstvloer"',
+ 'alt="The Night Watch in Wood at NWFA Convention, Orlando 2026"': 'alt="De Nachtwacht in Hout op de NWFA Convention, Orlando 2026"',
+ 'alt="Jakko Woudenberg at work"': 'alt="Jakko Woudenberg aan het werk"',
+ 'Explore the stories: <a href="/art-floors/">Art floor commissions</a> · <a href="/artist/">The artist</a> · <a href="/contact/">Contact</a>': 'Ontdek de verhalen: <a href="/nl/art-floors/">Opdrachten voor kunstvloeren</a> · <a href="/nl/artist/">De kunstenaar</a> · <a href="/nl/contact/">Contact</a>',
+ '<html lang="en">': '<html lang="nl">',
+}
+
+# Replace text nodes exactly
+head_end = s.index('<body')
+body = s[head_end:]
+used = set()
+def repl(m):
+    t = m.group(2)
+    key = t.strip()
+    if key in T:
+        used.add(key)
+        return m.group(1) + t.replace(key, T[key]) + m.group(3)
+    return m.group(0)
+body = re.sub(r'(>)([^<>]+)(<)', repl, body)
+missing = [k for k in T if k not in used]
+print('unused text keys:', missing)
+for k, v in A.items():
+    if k not in body and k not in s[:head_end]:
+        print('MISSING ATTR', k)
+    body = body.replace(k, v)
+    s = s[:head_end].replace(k, v) + s[head_end:] if k in s[:head_end] else s
+s = s[:head_end] + body
+open('i18n/index.nl.html', 'w', encoding='utf8').write(s)
+
+# leftover English check: print text nodes not translated
+b = s[s.index('<body'):]
+b = re.sub(r'<svg.*?</svg>|<style.*?</style>', '', b, flags=re.S)
+for m in re.finditer(r'>([^<>]+)<', b):
+    t = m.group(1).strip()
+    if t and re.search(r'\b(the|and|of|with|your|is|to|a)\b', t, re.I):
+        print('LEFT?', repr(t[:120]))

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="nl" class="story-page">
+<html lang="en" class="story-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#f3eee5">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://dutchwoodartist.com/between-doors">
+  <link rel="canonical" href="https://dutchwoodartist.com/between-doors/">
   <link rel="icon" href="/images/icon-192.png">
-  <title>Between Doors — het boek van Jakko Woudenberg | Dutch Wood Artist</title>
-  <meta name="description" content="Between Doors, het boek van Jakko Woudenberg: van meesterparketteur naar kunstenaar. Reserveer vrijblijvend een gesigneerd exemplaar voor € 29,95 (excl. verzendkosten).">
+  <title>Between Doors — The Book by Jakko Woudenberg | Dutch Wood Artist</title>
+  <meta name="description" content="Between Doors, the book by Jakko Woudenberg: from master parquet layer to artist. Reserve a signed copy without obligation for € 29.95 (excl. shipping).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,1,300&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -181,6 +181,14 @@
     .page-nav .arrow:hover{background:#e8dfd2}
     .page-nav .arrow svg{width:20px;height:20px}
     @media(max-width:760px){.page-nav{padding:14px 20px;gap:12px}.page-nav .page-nav-label{gap:10px;font-size:9px}.page-nav .direction-hint{display:none}.page-nav .footer-controls{gap:6px}.page-nav .arrow{width:39px;height:39px}}
+  
+    /* Taalwissel EN / NL */
+    .lang-switch{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;flex:none}
+    .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:22px;padding:4px 1px}
+    .lang-switch a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+    .lang-switch a:hover{color:var(--ink)}
+    .lang-switch span{color:var(--line)}
+    @media(max-width:760px){.lang-switch{font-size:10px;gap:4px}}
   </style>
 </head>
 <body>
@@ -195,7 +203,7 @@
       <a class="nav-link" href="/#news">News</a>
       <a class="nav-link nav-book" href="/between-doors" aria-current="page">Book</a>
     </nav>
-    <div class="header-actions"><a class="mobile-book-link" href="/between-doors" aria-current="page">Book</a><a class="contact-button" href="/contact/">Get in touch</a></div>
+    <div class="header-actions"><a class="mobile-book-link" href="/between-doors" aria-current="page">Book</a><nav class="lang-switch" aria-label="Language"><a href="/between-doors/" hreflang="en" lang="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="/nl/between-doors/" hreflang="nl" lang="nl">NL</a></nav><a class="contact-button" href="/contact/">Get in touch</a></div>
   </header>
 
   <main class="book-shell" id="inhoud">
@@ -203,128 +211,129 @@
 
     <section class="hero" aria-labelledby="boek-titel">
       <figure class="cover-figure">
-        <div class="book-cover"><img src="/images/between-doors-cover.jpg" alt="Omslag van het boek Between Doors van Jakko Woudenberg" width="900" height="1278"></div>
+        <div class="book-cover"><img src="/images/between-doors-cover.jpg" alt="Cover of the book Between Doors by Jakko Woudenberg" width="900" height="1278"></div>
         <figcaption class="cover-credit">© Jakko Woudenberg / Dutch Wood Artist™</figcaption>
       </figure>
       <div class="hero-copy">
-        <p class="eyebrow">Het boek · Voorverkoop</p>
+        <p class="eyebrow">The book · Pre-order</p>
         <h1 id="boek-titel">Between Doors</h1>
-        <p class="subtitle">Van meesterparketteur naar kunstenaar</p>
-        <p class="intro">Het persoonlijke verhaal van Jakko Woudenberg: hoe het ambacht van hout, kleur, patroon en legrichting een taal werd om verhalen te vertellen. Met het vijf jaar durende avontuur rond <em>De Nachtwacht in Hout</em>, en alles wat zich onderweg afspeelde.</p>
+        <p class="subtitle">From master parquet layer to artist</p>
+        <p class="intro">The personal story of Jakko Woudenberg: how the craft of wood, colour, pattern and laying direction became a language for telling stories. With the five-year adventure of <em>The Night Watch in Wood</em>, and everything that happened along the way.</p>
         <div class="hero-meta">
-          <p class="price">€ 29,95 <small>(excl. verzendkosten)</small></p>
-          <p class="editions"><strong>Nederlandse</strong> en <strong>Engelse</strong> editie in voorbereiding<br>als gesigneerd exemplaar</p>
+          <p class="price">€ 29.95 <small>(excl. shipping)</small></p>
+          <p class="editions"><strong>Dutch</strong> and <strong>English</strong> editions in preparation<br>as signed copies</p>
         </div>
         <div class="cta-row">
-          <a class="primary-button" href="#reserveren">Reserveer vrijblijvend</a>
-          <span class="cta-note">Vrijblijvend · geen betaling vooraf</span>
+          <a class="primary-button" href="#reserveren">Reserve without obligation</a>
+          <span class="cta-note">No obligation · no payment in advance</span>
         </div>
       </div>
     </section>
 
     <section class="boektekst" aria-labelledby="verhaal-titel">
       <div>
-        <p class="eyebrow">Over het boek</p>
-        <h2 id="verhaal-titel">Wat er tussen de deuren gebeurt</h2>
+        <p class="eyebrow">About the book</p>
+        <h2 id="verhaal-titel">What happens between the doors</h2>
       </div>
       <div class="tekst">
-        <p>Jakko Woudenberg is meesterparketteur. De stap naar monumentaal houtkunstenaar kwam niet in één keer, maar geleidelijk. Hetzelfde ambacht — hout, kleur, patroon en legrichting — werd een taal om verhalen te vertellen, om gedachten en vragen zichtbaar te maken en om zichzelf beter te begrijpen. Naast de vraag <em>hoe maak ik dit?</em> kwam de vraag <em>waarom maak ik dit?</em></p>
-        <p>Een belangrijk deel van dat pad is het vijf jaar durende avontuur rond <em>De Nachtwacht in Hout</em>. In <em>Between Doors</em> laat Jakko niet alleen het eindresultaat zien, maar ook het proces erachter: het zoeken, het maken en het doorzetten.</p>
-        <p class="slot">Daar zit de gedachte achter <em>Between Doors</em>: het boek gaat over wat er tussen de deuren gebeurt. Over de weg zelf, en niet alleen over waar die uitkomt.</p>
-        <p>Zowel een <strong>Nederlandse</strong> als een <strong>Engelse</strong> editie is in voorbereiding, als gesigneerd exemplaar. Prijs: <strong>€ 29,95 (excl. verzendkosten)</strong>.</p>
+        <p>Jakko Woudenberg is a master parquet layer. The step towards becoming a monumental wood artist did not happen all at once, but gradually. The same craft — wood, colour, pattern and laying direction — became a language for telling stories, for making thoughts and questions visible, and for understanding himself better. Alongside the question <em>how do I make this?</em> came the question <em>why do I make this?</em></p>
+        <p>An important part of that path is the five-year adventure of <em>The Night Watch in Wood</em>. In <em>Between Doors</em>, Jakko shows not only the final result, but also the process behind it: the searching, the making and the perseverance.</p>
+        <p class="slot">That is the idea behind <em>Between Doors</em>: the book is about what happens between the doors. About the road itself, and not only about where it leads.</p>
+        <p>Both a <strong>Dutch</strong> and an <strong>English</strong> edition are in preparation, as signed copies. Price: <strong>€ 29.95 (excl. shipping)</strong>.</p>
       </div>
     </section>
 
     <section class="reserveer" id="reserveren" aria-labelledby="reserveer-titel">
     <div class="reserveer-inner">
-    <p class="eyebrow">Between Doors · Voorverkoop</p>
-    <h2 class="form-title" id="reserveer-titel">Reserveer een <em>gesigneerd</em> exemplaar.</h2>
-    <p class="form-lead">Vrijblijvende voorverkoop-registratie voor het boek <em>Between Doors</em>.</p>
+    <p class="eyebrow">Between Doors · Pre-order</p>
+    <h2 class="form-title" id="reserveer-titel">Reserve a <em>signed</em> copy.</h2>
+    <p class="form-lead">Pre-order registration, without obligation, for the book <em>Between Doors</em>.</p>
 
     <section class="uitleg" aria-labelledby="uitleg-titel">
-      <h2 id="uitleg-titel">Goed om te weten</h2>
+      <h2 id="uitleg-titel">Good to know</h2>
       <ul>
-        <li>Dit is een <strong>vrijblijvende reservering</strong> voor een gesigneerd exemplaar van <em>Between Doors</em>.</li>
-        <li><strong>Geen betaling vooraf:</strong> je ontvangt later een factuur met betaallink zodra het boek klaar is.</li>
-        <li>Je gegevens worden <strong>alleen gebruikt voor <em>Between Doors</em></strong>.</li>
-        <li>Prijs: <strong>€ 29,95 (excl. verzendkosten)</strong>. Je betaalt pas later, via de factuur met betaallink.</li>
+        <li>This is a <strong>reservation without obligation</strong> for a signed copy of <em>Between Doors</em>.</li>
+        <li><strong>No payment in advance:</strong> you will receive an invoice with a payment link later, once the book is ready.</li>
+        <li>Your details are <strong>only used for <em>Between Doors</em></strong>.</li>
+        <li>Price: <strong>€ 29.95 (excl. shipping)</strong>. You only pay later, via the invoice with the payment link.</li>
       </ul>
     </section>
 
-    <form name="between-doors-voorverkoop" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/between-doors/bedankt" id="voorverkoop-form">
+    <form name="between-doors-voorverkoop" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/between-doors/thank-you/" id="voorverkoop-form">
       <input type="hidden" name="form-name" value="between-doors-voorverkoop">
-      <input type="hidden" name="subject" value="Nieuwe voorverkoop-registratie Between Doors (%{submissionId})">
-      <p hidden><label>Niet invullen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="site_taal" value="EN">
+      <input type="hidden" name="subject" value="New Between Doors pre-order registration (%{submissionId})">
+      <p hidden><label>Do not fill in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
       <div class="form-head">
-        <h2>Jouw gegevens</h2>
-        <p class="req-note"><span class="req">*</span> Verplicht veld</p>
+        <h2>Your details</h2>
+        <p class="req-note"><span class="req">*</span> Required field</p>
       </div>
 
       <div class="grid">
         <div class="field full">
-          <label for="naam">Naam (voor- en achternaam) <span class="req" aria-hidden="true">*</span></label>
+          <label for="naam">Name (first and last name) <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="naam" name="naam" autocomplete="name" required>
         </div>
 
         <div class="field full">
-          <label for="email">E-mailadres <span class="req" aria-hidden="true">*</span></label>
+          <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
           <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
 
         <div class="field full">
-          <label for="adres">Adres (straat + huisnummer) <span class="req" aria-hidden="true">*</span></label>
+          <label for="adres">Address (street + house number) <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="adres" name="adres" autocomplete="street-address" required>
         </div>
 
         <div class="field">
-          <label for="postcode">Postcode <span class="req" aria-hidden="true">*</span></label>
+          <label for="postcode">Postal code <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="postcode" name="postcode" autocomplete="postal-code" required>
         </div>
 
         <div class="field">
-          <label for="woonplaats">Woonplaats <span class="req" aria-hidden="true">*</span></label>
+          <label for="woonplaats">City / town <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="woonplaats" name="woonplaats" autocomplete="address-level2" required>
         </div>
 
         <div class="field full">
-          <label for="land">Land <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="land" name="land" autocomplete="country-name" value="Nederland" required>
+          <label for="land">Country <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="land" name="land" autocomplete="country-name" value="Netherlands" required>
         </div>
 
         <fieldset class="field full">
-          <legend class="legend">Taal <span class="req" aria-hidden="true">*</span></legend>
+          <legend class="legend">Language <span class="req" aria-hidden="true">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="taal" value="Nederlands" required><span>Nederlands</span></label>
-            <label class="choice"><input type="radio" name="taal" value="Engels" required><span>Engels</span></label>
+            <label class="choice"><input type="radio" name="taal" value="Nederlands" required><span>Dutch</span></label>
+            <label class="choice"><input type="radio" name="taal" value="Engels" required><span>English</span></label>
           </div>
         </fieldset>
 
         <div class="field full">
-          <label for="aantal_exemplaren">Aantal exemplaren <span class="req" aria-hidden="true">*</span></label>
+          <label for="aantal_exemplaren">Number of copies <span class="req" aria-hidden="true">*</span></label>
           <input class="aantal" type="number" id="aantal_exemplaren" name="aantal_exemplaren" min="1" step="1" value="1" inputmode="numeric" required>
         </div>
 
         <div class="field full">
-          <label for="naam_signatuur">Naam voor de signatuur <span class="opt">(optioneel)</span></label>
+          <label for="naam_signatuur">Name for the signature <span class="opt">(optional)</span></label>
           <input type="text" id="naam_signatuur" name="naam_signatuur" aria-describedby="signatuur-help">
-          <p class="help" id="signatuur-help">Laat leeg als je geen persoonlijke tenaamstelling wilt.</p>
+          <p class="help" id="signatuur-help">Leave empty if you do not want a personal dedication.</p>
         </div>
       </div>
 
       <div class="submit-block">
-        <p class="submit-note">Vrijblijvende reservering voor een gesigneerd exemplaar. <strong>Geen betaling vooraf</strong>: je ontvangt later een factuur met betaallink zodra het boek klaar is. Je gegevens worden alleen gebruikt voor <em>Between Doors</em>.</p>
-        <button class="primary-button" type="submit">Vrijblijvend reserveren</button>
-        <p class="privacy-link-line">Meer over hoe gegevens worden behandeld: <a href="/privacy">Privacyverklaring</a>.</p>
+        <p class="submit-note">Reservation of a signed copy, without obligation. <strong>No payment in advance</strong>: you will receive an invoice with a payment link later, once the book is ready. Your details are only used for <em>Between Doors</em>.</p>
+        <button class="primary-button" type="submit">Reserve without obligation</button>
+        <p class="privacy-link-line">More about how your details are handled: <a href="/privacy">Privacy Policy</a>.</p>
       </div>
     </form>
     </div>
     </section>
   </main>
 
-  <nav class="page-nav" aria-label="Vorige en volgende pagina">
+  <nav class="page-nav" aria-label="Previous and next page">
     <div class="page-nav-label"><span>Book</span><span>Between Doors</span></div>
-    <div class="footer-controls"><span class="direction-hint">Explore at your own pace</span><a class="arrow" href="/#news" aria-label="Vorige: News" rel="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></a><a class="arrow" href="/#contact" aria-label="Volgende: Contact" rel="next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+    <div class="footer-controls"><span class="direction-hint">Explore at your own pace</span><a class="arrow" href="/#news" aria-label="Previous: News" rel="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></a><a class="arrow" href="/#contact" aria-label="Next: Contact" rel="next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
   </nav>
 
   <footer class="story-footer">

@@ -1,0 +1,109 @@
+[
+  {
+    "key": "commissions",
+    "path": "/nl/art-floors/",
+    "chapter": "commissions",
+    "label": "Opdrachten voor kunstvloeren",
+    "title": "Kunstvloeren op maat & opdrachten | Dutch Wood Artist",
+    "description": "Kunstvloeren op maat voor hoogwaardige architectuur en interieurs. Geef een uniek houten kunstwerk in opdracht bij Jakko Woudenberg, Dutch Wood Artist.",
+    "image": "/images/Krinkels_03_Robbert_Vogtlander.jpg",
+    "imageAlt": "INSSAEI, een houten kunstvloer in opdracht bij Krinkels in Breda",
+    "promote": "h2",
+    "type": "service"
+  },
+  {
+    "key": "inssaei",
+    "path": "/nl/work/inssaei/",
+    "chapter": "inssaei",
+    "label": "INSSAEI",
+    "title": "INSSAEI — Bekroonde kunstvloer in Breda | Dutch Wood Artist",
+    "description": "Ontdek INSSAEI, de bekroonde houten kunstvloer van Jakko Woudenberg in het hoofdkantoor van Krinkels in Breda, gemaakt met Paul de Ruiter Architecten. Verhaal en foto’s.",
+    "image": "/images/Krinkels_04_Robbert_Vogtlander.jpg",
+    "imageAlt": "Kunstvloer INSSAEI en houten trap in het hoofdkantoor van Krinkels in Breda",
+    "promote": "h3",
+    "type": "artwork"
+  },
+  {
+    "key": "nightwatch",
+    "path": "/nl/work/the-night-watch-in-wood/",
+    "chapter": "nightwatch",
+    "label": "De Nachtwacht in Hout",
+    "title": "De Nachtwacht in Hout — Jakko Woudenberg | Dutch Wood Artist",
+    "description": "Een monumentale interpretatie van Rembrandts Nachtwacht door Jakko Woudenberg: 195.000 met de hand gesneden houten pixels, 52 houtsoorten en vier jaar werk.",
+    "image": "/images/Foto_NWFA_met_sponsors_Orlando.jpg",
+    "imageAlt": "De Nachtwacht in Hout met Jakko Woudenberg en supporters in Orlando",
+    "promote": "h3",
+    "type": "artwork"
+  },
+  {
+    "key": "artist",
+    "path": "/nl/artist/",
+    "chapter": "artist",
+    "label": "Jakko Woudenberg",
+    "title": "Jakko Woudenberg — Kunstenaar & meesterparketteur",
+    "description": "Maak kennis met Jakko Woudenberg, Dutch Wood Artist: meesterparketteur en monumentaal kunstenaar in Schagen, maker van unieke kunstvloeren in massief hout.",
+    "image": "/images/Foto_Jakko_op_visgraat_met_nachtwacht_schilderij.jpg",
+    "imageAlt": "Jakko Woudenberg aan het werk met hout en De Nachtwacht",
+    "heading": "Jakko Woudenberg",
+    "type": "profile"
+  },
+  {
+    "key": "manifesto",
+    "path": "/nl/manifesto/",
+    "chapter": "introduction",
+    "label": "Manifest",
+    "title": "Manifest — Hout is mijn medium | Dutch Wood Artist",
+    "description": "Lees het manifest van kunstenaar Jakko Woudenberg. Monumentale kunstvloeren, menselijke verhalen en werken die één keer worden gemaakt, voor één plek op aarde.",
+    "image": "/images/og-image.jpg",
+    "imageAlt": "Dutch Wood Artist — monumentale kunstwerken in hout",
+    "type": "page"
+  },
+  {
+    "key": "uwfl",
+    "path": "/nl/projects/united-wood-floor-layers/",
+    "chapter": "projects",
+    "label": "United Wood Floor Layers",
+    "title": "United Wood Floor Layers — Pay It Forward, de beweging | Dutch Wood Artist",
+    "description": "United Wood Floor Layers is de wereldwijde beweging van Jakko Woudenberg die vakmensen verbindt. Maak een paneel, help drie anderen en geef het ambacht door.",
+    "image": "/images/Logo_UWFL.jpg",
+    "imageAlt": "Embleem van United Wood Floor Layers",
+    "promote": "h2",
+    "type": "page"
+  },
+  {
+    "key": "between-doors",
+    "path": "/nl/projects/between-doors/",
+    "chapter": "projects",
+    "label": "Between Doors",
+    "title": "Between Doors — Een project in ontwikkeling | Dutch Wood Artist",
+    "description": "Between Doors is een project in ontwikkeling van Dutch Wood Artist, Jakko Woudenberg, over wie we worden terwijl we tussen keuzes in staan.",
+    "image": "/images/between-doors.jpg",
+    "imageAlt": "Conceptbeeld van Between Doors",
+    "heading": "Between Doors",
+    "type": "page"
+  },
+  {
+    "key": "gemikigai",
+    "path": "/nl/projects/gemikigai/",
+    "chapter": "projects",
+    "label": "Gemikigai®",
+    "title": "Gemikigai® — Een concept in ontwikkeling | Dutch Wood Artist",
+    "description": "Gemikigai van Dutch Wood Artist is een concept in ontwikkeling dat de ideeën van ikigai en feng shui samenbrengt in de vloer onder je voeten.",
+    "image": "/images/og-image.jpg",
+    "imageAlt": "Dutch Wood Artist — monumentale kunstwerken in hout",
+    "promote": "h2",
+    "type": "page"
+  },
+  {
+    "key": "contact",
+    "path": "/nl/contact/",
+    "chapter": "contact",
+    "label": "Contact",
+    "title": "Contact met Jakko Woudenberg — Opdrachten voor kunstvloeren",
+    "description": "Praat met Jakko Woudenberg over een kunstvloer voor jouw ruimte. Neem contact op met Dutch Wood Artist in Schagen via telefoon, WhatsApp of e-mail.",
+    "image": "/images/og-image.jpg",
+    "imageAlt": "Dutch Wood Artist — monumentale kunstwerken in hout",
+    "promote": "h2",
+    "type": "contact"
+  }
+]

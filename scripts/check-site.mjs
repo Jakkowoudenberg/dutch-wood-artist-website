@@ -18,7 +18,7 @@ const clean = value => value.replace(/\s+/g, ' ').trim();
 const source = parse(await read(resolve(root, 'index.html')));
 const sitemap = await read(resolve(out, 'sitemap.xml'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 10, 'The gallery and all nine stories must be in the sitemap.');
+assert.equal(urls.length, 20, 'The gallery, all nine stories and the book page must be in the sitemap, in English and Dutch.');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs.');
 const documents = new Map();
 const titles = new Set(), descriptions = new Set();
@@ -45,12 +45,12 @@ for (const url of urls) {
   for (const script of all(doc, node => node.tagName === 'script', true)) {
     if (['application/ld+json', 'application/json'].includes(attr(script, 'type'))) continue;
     const src = attr(script, 'src');
-    assert(src && /^\/assets\/gallery\.[a-f0-9]{12}\.js$/.test(src), 'Executable scripts must be local external files.');
+    assert(src && (/^\/assets\/gallery\.[a-f0-9]{12}\.js$/.test(src) || src === '/lang.js'), 'Executable scripts must be local external files.');
     assert(!text(script).trim(), 'Inline JavaScript is blocked by the security policy.');
     new Script(await read(resolve(out, '.' + src)));
   }
   assert.equal(all(doc, node => node.attrs?.some(item => /^on/i.test(item.name) || /^javascript:/i.test(item.value)), true).length, 0, 'Inline event handlers and JavaScript URLs are not allowed.');
-  if (path !== '/') {
+  if (path !== '/' && path !== '/nl/') {
     assert.equal(all(doc, node => node.tagName === 'template').length, 0, 'Story text must be in the initial HTML.');
     assert(clean(text(one(node => node.tagName === 'article'))).length > 100);
   }
@@ -68,7 +68,7 @@ for (const [path, doc] of documents) {
     assert(href, 'A link is missing its destination: ' + path);
     if (!href.startsWith('/') && !href.startsWith('#')) continue;
     const target = new URL(href, origin + path);
-    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html' || target.pathname === '/between-doors') { await access(resolve(out, '.' + target.pathname)); continue; }
+    if (target.pathname.startsWith('/assets/') || target.pathname === '/privacy.html' || ['/between-doors', '/between-doors/', '/nl/between-doors/', '/nl/privacy.html'].includes(target.pathname)) { await access(resolve(out, '.' + target.pathname)); continue; }
     const targetDoc = documents.get(target.pathname);
     assert(targetDoc, 'Unknown internal link: ' + href);
     if (target.hash) assert(all(targetDoc, node => attr(node, 'id') === decodeURIComponent(target.hash.slice(1))).length, 'Missing anchor: ' + href);
@@ -105,7 +105,7 @@ console.log(`Checked ${urls.length} crawlable pages, ${archiveText.length} prese
 for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.html']) {
   const html = await read(resolve(out, '.' + path));
   const doc = parse(html);
-  assert.equal(all(doc, node => node.tagName === 'script', true).length, 0, 'No scripts on the Between Doors pages.');
+  assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js'), 'Only the first-party language script is allowed on the Between Doors pages.');
   assert.equal(all(doc, node => node.attrs?.some(item => /^on/i.test(item.name) || /^javascript:/i.test(item.value)), true).length, 0, 'Inline event handlers are not allowed.');
   assert(!/preview-bar|preview-bedankt|preview-only|PREVIEW —|nog niet gepubliceerd/i.test(html), 'Preview remnants on ' + path);
   const header = all(doc, node => node.tagName === 'header')[0];
@@ -120,13 +120,71 @@ for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.h
   assert.equal(attr(form, 'name'), 'between-doors-voorverkoop');
   assert(form.attrs.some(item => item.name === 'data-netlify'));
   assert.equal(attr(form, 'netlify-honeypot'), 'bot-field');
-  assert.equal(attr(form, 'action'), '/between-doors/bedankt');
+  assert.equal(attr(form, 'action'), '/between-doors/thank-you/');
   assert(all(doc, node => node.tagName === 'img' && attr(node, 'src') === '/images/between-doors-cover.jpg').length === 1);
 }
 for (const url of urls) {
   const doc = documents.get(new URL(url).pathname);
   const header = all(doc, node => node.tagName === 'header' && (attr(node, 'class') || '').includes('site-header'))[0];
-  assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === '/between-doors').length >= 2, 'Between Doors missing from the main navigation: ' + url);
+  const bookHref = new URL(url).pathname.startsWith('/nl/') ? '/nl/between-doors/' : '/between-doors';
+  assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === bookHref).length >= 2, 'Between Doors missing from the main navigation: ' + url);
   assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'Only the Between Doors page accepts form submissions.');
 }
 console.log('Checked the Between Doors book page, thank-you page and main navigation.');
+
+// Bilingual site: every page has the right language, hreflang alternates and an EN / NL switch to the matching page.
+{
+  const pairs = [
+    ['/', '/nl/'], ['/art-floors/', '/nl/art-floors/'], ['/work/inssaei/', '/nl/work/inssaei/'],
+    ['/work/the-night-watch-in-wood/', '/nl/work/the-night-watch-in-wood/'], ['/artist/', '/nl/artist/'], ['/manifesto/', '/nl/manifesto/'],
+    ['/projects/united-wood-floor-layers/', '/nl/projects/united-wood-floor-layers/'], ['/projects/between-doors/', '/nl/projects/between-doors/'],
+    ['/projects/gemikigai/', '/nl/projects/gemikigai/'], ['/contact/', '/nl/contact/'], ['/between-doors/', '/nl/between-doors/'],
+    ['/between-doors/thank-you/', '/nl/between-doors/bedankt/'], ['/privacy.html', '/nl/privacy.html'],
+  ];
+  const fileFor = path => path.endsWith('.html') ? resolve(out, '.' + path) : resolve(out, '.' + path, 'index.html');
+  for (const [en, nl] of pairs) {
+    for (const [path, lang] of [[en, 'en'], [nl, 'nl']]) {
+      const html = await read(fileFor(path));
+      const doc = parse(html);
+      const htmlNode = all(doc, node => node.tagName === 'html')[0];
+      assert.equal(attr(htmlNode, 'lang'), lang, 'Wrong html lang: ' + path);
+      for (const [code, target] of [['en', en], ['nl', nl], ['x-default', en]]) {
+        assert(all(doc, node => node.tagName === 'link' && attr(node, 'rel') === 'alternate' && attr(node, 'hreflang') === code && attr(node, 'href') === origin + target).length === 1, 'Missing hreflang ' + code + ' on ' + path);
+      }
+      const sw = all(doc, node => (attr(node, 'class') || '').split(' ').includes('lang-switch'));
+      assert.equal(sw.length, 1, 'Language switch missing: ' + path);
+      const links = all(sw[0], node => node.tagName === 'a').map(node => attr(node, 'href'));
+      assert.deepEqual(links, [en + '?lang=en', nl + '?lang=nl'], 'Language switch points to the wrong page: ' + path);
+    }
+  }
+  const fields = async path => {
+    const doc = parse(await read(resolve(out, path)));
+    const form = all(doc, node => node.tagName === 'form')[0];
+    const names = all(form, node => ['input', 'textarea', 'select'].includes(node.tagName)).map(node => attr(node, 'name')).sort();
+    return { form, names, doc };
+  };
+  const enForm = await fields('between-doors/index.html');
+  const nlForm = await fields('nl/between-doors/index.html');
+  assert.deepEqual(enForm.names, nlForm.names, 'EN and NL pre-order forms must have identical field names.');
+  assert.equal(attr(nlForm.form, 'name'), 'between-doors-voorverkoop');
+  assert(nlForm.form.attrs.some(item => item.name === 'data-netlify'));
+  assert.equal(attr(nlForm.form, 'netlify-honeypot'), 'bot-field');
+  assert.equal(attr(nlForm.form, 'action'), '/nl/between-doors/bedankt/');
+  const marker = f => attr(all(f.form, node => node.tagName === 'input' && attr(node, 'name') === 'site_taal')[0], 'value');
+  assert.equal(marker(enForm), 'EN'); assert.equal(marker(nlForm), 'NL');
+  for (const path of ['between-doors/thank-you/index.html', 'between-doors/bedankt/index.html', 'nl/between-doors/index.html', 'nl/between-doors/bedankt/index.html']) {
+    const html = await read(resolve(out, path));
+    const doc = parse(html);
+    assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js'), 'Only the first-party language script is allowed on the Between Doors pages: ' + path);
+    for (const image of all(doc, node => node.tagName === 'img')) await access(resolve(out, '.' + attr(image, 'src')));
+  }
+  for (const [en, nl] of pairs) {
+    const doc = parse(await read(fileFor(nl)));
+    for (const link of all(doc, node => node.tagName === 'a' && !attr(node, 'hreflang'), true)) {
+      const href = attr(link, 'href') || '';
+      if (!href.startsWith('/') || href.startsWith('/nl/') || href === '/nl' || href.startsWith('/images/') || href.startsWith('/assets/')) continue;
+      assert.fail('Dutch page ' + nl + ' links to an English page: ' + href);
+    }
+  }
+  console.log('Checked the bilingual pages, hreflang alternates, EN / NL switches and matching pre-order forms.');
+}

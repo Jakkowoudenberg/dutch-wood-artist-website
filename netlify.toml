@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Entry language: Netherlands -> /nl/, everyone else -> English. Manual EN / NL choice wins.
+[[edge_functions]]
+  function = "lang-redirect"
+  path = "/*"

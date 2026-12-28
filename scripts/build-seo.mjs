@@ -9,7 +9,13 @@ import { imageSize } from 'image-size';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'dist');
 const origin = 'https://dutchwoodartist.com';
-const pages = JSON.parse(await readFile(resolve(root, 'seo/pages.json'), 'utf8'));
+// SITE_LANG=nl builds the Dutch version from i18n/index.nl.html into dist/nl/.
+const lang = process.env.SITE_LANG === 'nl' ? 'nl' : 'en';
+const nl = lang === 'nl';
+const prefix = nl ? '/nl' : '';
+const t = (en, dutch) => nl ? dutch : en;
+const local = path => path.startsWith('/') && !path.startsWith('//') ? (path === '/' ? prefix + '/' : prefix + path) : path;
+const pages = JSON.parse(await readFile(resolve(root, nl ? 'seo/pages.nl.json' : 'seo/pages.json'), 'utf8'));
 const storyPaths = Object.fromEntries(pages.map(page => [page.key, page.path]));
 storyPaths.why = storyPaths.commissions + '#why';
 storyPaths['inssaei-photos'] = storyPaths.inssaei + '#photographs';
@@ -46,7 +52,7 @@ function appendHtml(parent, html) {
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const fullUrl = path => origin + path;
-const source = await readFile(resolve(root, 'index.html'), 'utf8');
+const source = await readFile(resolve(root, nl ? 'i18n/index.nl.html' : 'index.html'), 'utf8');
 const sourceDoc = parse(source);
 const archive = find(sourceDoc, node => attr(node, 'id') === 'original-stories').content;
 const stories = {};
@@ -89,10 +95,10 @@ function normalizeImages(doc, story = false) {
 }
 
 const home = {
-  path: '/', label: 'Dutch Wood Artist', type: 'home',
-  title: 'Art Floors & Wood Art | Jakko Woudenberg — Dutch Wood Artist',
-  description: 'One-of-a-kind art floors and monumental wood art by Jakko Woudenberg. Bespoke commissions for architects, interior designers and distinctive spaces.',
-  image: '/images/og-image.jpg', imageAlt: 'Dutch Wood Artist — monumental artworks in wood'
+  path: prefix + '/', label: 'Dutch Wood Artist', type: 'home',
+  title: t('Art Floors & Wood Art | Jakko Woudenberg — Dutch Wood Artist', 'Kunstvloeren & houtkunst | Jakko Woudenberg — Dutch Wood Artist'),
+  description: t('One-of-a-kind art floors and monumental wood art by Jakko Woudenberg. Bespoke commissions for architects, interior designers and distinctive spaces.', 'Unieke kunstvloeren en monumentale houtkunst van Jakko Woudenberg. Opdrachten op maat voor architecten, interieurontwerpers en bijzondere ruimtes.'),
+  image: '/images/og-image.jpg', imageAlt: t('Dutch Wood Artist — monumental artworks in wood', 'Dutch Wood Artist — monumentale kunstwerken in hout')
 };
 const personId = origin + '/artist/#jakko-woudenberg';
 const siteId = origin + '/#website';
@@ -100,17 +106,17 @@ function structuredData(page) {
   const url = fullUrl(page.path), pageId = url + '#webpage';
   const person = {
     '@type': 'Person', '@id': personId, name: 'Jakko Woudenberg', url: origin + '/artist/',
-    jobTitle: 'Master parquet craftsman and monumental artist',
-    description: 'Dutch master parquet craftsman and monumental artist, based in Schagen, the Netherlands.',
+    jobTitle: t('Master parquet craftsman and monumental artist', 'Meesterparketteur en monumentaal kunstenaar'),
+    description: t('Dutch master parquet craftsman and monumental artist, based in Schagen, the Netherlands.', 'Nederlandse meesterparketteur en monumentaal kunstenaar, gevestigd in Schagen.'),
     image: origin + '/images/Foto_Jakko_op_visgraat_met_nachtwacht_schilderij.jpg',
     brand: { '@type': 'Brand', name: 'Dutch Wood Artist', url: origin + '/' },
     address: { '@type': 'PostalAddress', addressLocality: 'Schagen', addressCountry: 'NL' },
     award: ['Vakwerk Award 2020', 'WFB Design Award 2020', 'CFJ Award 2021']
   };
-  const website = { '@type': 'WebSite', '@id': siteId, url: origin + '/', name: 'Dutch Wood Artist', alternateName: 'DWA', inLanguage: 'en', publisher: { '@id': personId } };
+  const website = { '@type': 'WebSite', '@id': siteId, url: origin + '/', name: 'Dutch Wood Artist', alternateName: 'DWA', inLanguage: lang, publisher: { '@id': personId } };
   const webPage = {
     '@type': page.type === 'profile' ? 'ProfilePage' : page.type === 'contact' ? 'ContactPage' : 'WebPage',
-    '@id': pageId, url, name: page.title, description: page.description, inLanguage: 'en',
+    '@id': pageId, url, name: page.title, description: page.description, inLanguage: lang,
     isPartOf: { '@id': siteId }, about: { '@id': personId },
     primaryImageOfPage: { '@type': 'ImageObject', url: fullUrl(page.image), caption: page.imageAlt }
   };
@@ -135,12 +141,12 @@ function structuredData(page) {
   if (page.type === 'service') {
     const id = url + '#commissions';
     webPage.mainEntity = { '@id': id };
-    graph.push({ '@type': 'Service', '@id': id, name: 'Bespoke art floor commissions', serviceType: 'Commissioned wooden art floors', description: page.description, url, provider: { '@id': personId }, image: fullUrl(page.image) });
+    graph.push({ '@type': 'Service', '@id': id, name: t('Bespoke art floor commissions', 'Kunstvloeren op maat'), serviceType: t('Commissioned wooden art floors', 'Houten kunstvloeren in opdracht'), description: page.description, url, provider: { '@id': personId }, image: fullUrl(page.image) });
   }
   if (page.type === 'article') {
     const id = url + '#article';
     webPage.mainEntity = { '@id': id };
-    graph.push({ '@type': 'Article', '@id': id, headline: page.label, description: page.description, url, inLanguage: 'en', author: { '@id': personId }, publisher: { '@id': personId }, image: fullUrl(page.image), mainEntityOfPage: { '@id': pageId } });
+    graph.push({ '@type': 'Article', '@id': id, headline: page.label, description: page.description, url, inLanguage: lang, author: { '@id': personId }, publisher: { '@id': personId }, image: fullUrl(page.image), mainEntityOfPage: { '@id': pageId } });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }
@@ -152,7 +158,8 @@ function metadata(page) {
   <link rel="canonical" href="${fullUrl(page.path)}">
   <meta property="og:type" content="${page.type === 'article' ? 'article' : 'website'}">
   <meta property="og:site_name" content="Dutch Wood Artist">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="${nl ? 'nl_NL' : 'en_US'}">
+  <meta property="og:locale:alternate" content="${nl ? 'en_US' : 'nl_NL'}">
   <meta property="og:url" content="${fullUrl(page.path)}">
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.description)}">
@@ -168,9 +175,9 @@ function metadata(page) {
   <script type="application/ld+json">${json(structuredData(page))}</script>`;
 }
 
-await rm(out, { recursive: true, force: true });
+if (!nl) await rm(out, { recursive: true, force: true });
 await mkdir(resolve(out, 'assets'), { recursive: true });
-const css = serialize(find(sourceDoc, node => node.tagName === 'style'));
+const css = serialize(find(parse(await readFile(resolve(root, 'index.html'), 'utf8')), node => node.tagName === 'style'));
 const storyCss = await readFile(resolve(root, 'seo/story.css'), 'utf8');
 async function stylesheet(name, content) {
   const path = `/assets/${name}.${createHash('sha256').update(content).digest('hex').slice(0, 12)}.css`;
@@ -216,7 +223,8 @@ function configureHead(doc, page) {
   const routes = parseFragment(`<script type="application/json" id="story-paths">${json(storyPaths)}</script>`).childNodes[0];
   routes.parentNode = body;
   body.childNodes.splice(body.childNodes.indexOf(appScript), 0, routes);
-  await writeFile(resolve(out, 'index.html'), serialize(doc));
+  await mkdir(resolve(out, '.' + prefix), { recursive: true });
+  await writeFile(resolve(out, '.' + prefix, 'index.html'), serialize(doc));
 }
 
 const headerDoc = parseFragment(serializeOuter(find(sourceDoc, node => node.tagName === 'header')));
@@ -224,14 +232,14 @@ remove(find(headerDoc, node => attr(node, 'id') === 'open-index'));
 walk(headerDoc, node => {
   const chapter = attr(node, 'data-chapter');
   if (chapter) {
-    const path = { artist: '/artist/', commissions: '/art-floors/', news: '/#news', contact: '/contact/' }[chapter] || '/#' + chapter;
+    const path = prefix + ({ artist: '/artist/', commissions: '/art-floors/', news: '/#news', contact: '/contact/' }[chapter] || '/#' + chapter);
     setAttr(node, 'href', path);
     removeAttr(node, 'data-chapter');
   }
 });
 normalizeImages(headerDoc);
 const header = serialize(headerDoc);
-const footer = `<footer class="story-footer"><nav aria-label="Explore Dutch Wood Artist">${pages.map(page => `<a href="${page.path}">${escape(page.label)}</a>`).join('')}<a href="/">Explore the gallery</a><a href="/privacy.html">Privacy</a></nav><p>Jakko Woudenberg · Dutch Wood Artist® · Schagen, The Netherlands</p></footer>`;
+const footer = `<footer class="story-footer"><nav aria-label="${t('Explore Dutch Wood Artist', 'Ontdek Dutch Wood Artist')}">${pages.map(page => `<a href="${page.path}">${escape(page.label)}</a>`).join('')}<a href="${prefix}/">${t('Explore the gallery', 'Ontdek de galerij')}</a><a href="${nl ? '/nl/privacy.html' : '/privacy.html'}">${t('Privacy', 'Privacyverklaring')}</a></nav><p>Jakko Woudenberg · Dutch Wood Artist® · ${t('Schagen, The Netherlands', 'Schagen, Nederland')}</p></footer>`;
 
 for (const page of pages) {
   const content = parseFragment(stories[page.key]);
@@ -246,15 +254,15 @@ for (const page of pages) {
   }
   walk(content, node => { if (node.tagName === 'h3') node.tagName = node.nodeName = 'h2'; });
   if (page.key === 'commissions') appendHtml(content, `<section id="why">${stories.why}</section>`);
-  if (page.key === 'inssaei') appendHtml(content, `<section id="photographs"><h2>Photographs</h2><p class="eyebrow">INSSAEI · Krinkels HQ, Breda</p>${['03', '04', '01', '05', '06', '07'].map(n => `<figure><img src="/images/Krinkels_${n}_Robbert_Vogtlander.jpg" alt="INSSAEI at Krinkels, photograph ${n}"><figcaption>© Robbert Vogtlander</figcaption></figure>`).join('')}</section>`);
-  const related = {
-    manifesto: [['/art-floors/#why', 'Why the work exists']],
-    artist: [['/manifesto/', 'Read the manifesto']],
-    inssaei: [['/art-floors/', 'Explore commissions'], ['/contact/', 'Begin a conversation']],
-    nightwatch: [['https://www.thenightwatchinwood.com/', 'Visit the artwork website ↗']],
-    commissions: [['/work/inssaei/', 'Explore INSSAEI'], ['/contact/', 'Begin a conversation']],
-    uwfl: [['https://app.unitedwoodfloorlayers.com/', 'Explore United Wood Floor Layers ↗']],
-  }[page.key] || [];
+  if (page.key === 'inssaei') appendHtml(content, `<section id="photographs"><h2>${t('Photographs', 'Foto’s')}</h2><p class="eyebrow">${t('INSSAEI · Krinkels HQ, Breda', 'INSSAEI · Hoofdkantoor Krinkels, Breda')}</p>${['03', '04', '01', '05', '06', '07'].map(n => `<figure><img src="/images/Krinkels_${n}_Robbert_Vogtlander.jpg" alt="${t('INSSAEI at Krinkels, photograph ', 'INSSAEI bij Krinkels, foto ')}${n}"><figcaption>© Robbert Vogtlander</figcaption></figure>`).join('')}</section>`);
+  const related = ({
+    manifesto: [['/art-floors/#why', t('Why the work exists', 'Waarom het werk bestaat')]],
+    artist: [['/manifesto/', t('Read the manifesto', 'Lees het manifest')]],
+    inssaei: [['/art-floors/', t('Explore commissions', 'Ontdek de opdrachten')], ['/contact/', t('Begin a conversation', 'Begin een gesprek')]],
+    nightwatch: [['https://www.thenightwatchinwood.com/', t('Visit the artwork website ↗', 'Bezoek de website van het kunstwerk ↗')]],
+    commissions: [['/work/inssaei/', t('Explore INSSAEI', 'Ontdek INSSAEI')], ['/contact/', t('Begin a conversation', 'Begin een gesprek')]],
+    uwfl: [['https://app.unitedwoodfloorlayers.com/', t('Explore United Wood Floor Layers ↗', 'Ontdek United Wood Floor Layers ↗')]],
+  }[page.key] || []).map(([href, label]) => [local(href), label]);
   if (related.length) appendHtml(content, `<nav class="reader-related" aria-label="Related stories">${related.map(([href, label]) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${escape(label)}</a>`).join('')}</nav>`);
   normalizeImages(content, true);
   if (findAll(content, node => node.tagName === 'h1').length !== 1) throw new Error('Expected one article heading for ' + page.key);
@@ -262,13 +270,13 @@ for (const page of pages) {
   configureHead(doc, page);
   const head = find(doc, node => node.tagName === 'head');
   appendHtml(head, `<link rel="stylesheet" href="${storyCssPath}">`);
-  const html = `<!doctype html><html lang="en" class="story-page">${serializeOuter(head)}<body><a class="skip-link" href="#story">Skip to the story</a>${header}<main class="story-shell" id="story"><nav class="story-breadcrumb" aria-label="Breadcrumb"><a href="/">Dutch Wood Artist</a><span aria-hidden="true">/</span><span aria-current="page">${escape(page.label)}</span></nav><article class="reader-content story-article">${serialize(content)}</article><div class="reader-related"><a class="text-link" href="/#${page.chapter}">← Back to the work</a></div></main>${footer}</body></html>`;
+  const html = `<!doctype html><html lang="${lang}" class="story-page">${serializeOuter(head)}<body><a class="skip-link" href="#story">${t('Skip to the story', 'Ga direct naar het verhaal')}</a>${header}<main class="story-shell" id="story"><nav class="story-breadcrumb" aria-label="${t('Breadcrumb', 'Kruimelpad')}"><a href="${prefix}/">Dutch Wood Artist</a><span aria-hidden="true">/</span><span aria-current="page">${escape(page.label)}</span></nav><article class="reader-content story-article">${serialize(content)}</article><div class="reader-related"><a class="text-link" href="${prefix}/#${page.chapter}">← ${t('Back to the work', 'Terug naar het werk')}</a></div></main>${footer}</body></html>`;
   const file = resolve(out, '.' + page.path, 'index.html');
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
 
-for (const name of ['images', 'privacy.html', 'robots.txt', '_headers', '_redirects', 'manifest.json', 'googlef0d31f940bfa34d2.html']) await cp(resolve(root, name), resolve(out, name), { recursive: true });
+if (!nl) for (const name of ['images', 'privacy.html', 'robots.txt', '_headers', '_redirects', 'manifest.json', 'googlef0d31f940bfa34d2.html']) await cp(resolve(root, name), resolve(out, name), { recursive: true });
 // Between Doors book page and its thank-you page are maintained as static HTML.
 await cp(resolve(root, 'between-doors'), resolve(out, 'between-doors'), { recursive: true });
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[home, ...pages].map(page => `  <url><loc>${fullUrl(page.path)}</loc></url>`).join('\n')}\n</urlset>\n`;

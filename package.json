@@ -2,8 +2,8 @@
   "name": "dutch-wood-artist-website",
   "version": "1.0.0",
   "scripts": {
-    "build": "node scripts/build-seo.mjs",
-    "check": "node scripts/check-site.mjs"
+    "build": "node scripts/build-seo.mjs && SITE_LANG=nl node scripts/build-seo.mjs && node scripts/build-bilingual.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/test-lang-redirect.mjs"
   },
   "engines": {
     "node": ">=22"
