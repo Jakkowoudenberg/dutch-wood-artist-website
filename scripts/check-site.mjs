@@ -19,7 +19,7 @@ const clean = value => value.replace(/\s+/g, ' ').trim();
 const source = parse(await read(resolve(root, 'index.html')));
 const sitemap = await read(resolve(out, 'sitemap.xml'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(urls.length, 22, 'The gallery, all nine stories and the book page must be in the sitemap, in English and Dutch.');
+assert.equal(urls.length, 24, 'The gallery, all ten stories and the book page must be in the sitemap, in English and Dutch.');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs.');
 const documents = new Map();
 const titles = new Set(), descriptions = new Set();
@@ -106,11 +106,11 @@ console.log(`Checked ${urls.length} crawlable pages, ${archiveText.length} prese
 for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.html']) {
   const html = await read(resolve(out, '.' + path));
   const doc = parse(html);
-  assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js'), 'Only the first-party language script is allowed on the Between Doors pages.');
+  assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js' || attr(node, 'type') === 'application/ld+json'), 'Only the first-party language script or JSON-LD is allowed on the Between Doors pages.');
   assert.equal(all(doc, node => node.attrs?.some(item => /^on/i.test(item.name) || /^javascript:/i.test(item.value)), true).length, 0, 'Inline event handlers are not allowed.');
   assert(!/preview-bar|preview-bedankt|preview-only|PREVIEW —|nog niet gepubliceerd/i.test(html), 'Preview remnants on ' + path);
   const header = all(doc, node => node.tagName === 'header')[0];
-  assert(all(header, node => node.tagName === 'a' && attr(node, 'href') === '/between-doors').length >= 2, 'Between Doors missing from header: ' + path);
+  assert(all(header, node => node.tagName === 'a' && (attr(node, 'href') === '/between-doors/' || attr(node, 'href') === '/between-doors')).length >= 1, 'Between Doors missing from header: ' + path);
   for (const image of all(doc, node => node.tagName === 'img')) await access(resolve(out, '.' + attr(image, 'src')));
 }
 {
@@ -122,16 +122,16 @@ for (const path of ['/between-doors/index.html', '/between-doors/bedankt/index.h
   assert(form.attrs.some(item => item.name === 'data-netlify'));
   assert.equal(attr(form, 'netlify-honeypot'), 'bot-field');
   assert.equal(attr(form, 'action'), '/between-doors/thank-you/');
-  assert(all(doc, node => node.tagName === 'img' && attr(node, 'src') === '/images/between-doors-cover-en.jpg').length === 1);
+  assert(all(doc, node => node.tagName === 'img' && /^\/images\/between-doors-cover-en\.(webp|jpg)$/.test(attr(node, 'src') || '')).length === 1);
 }
 for (const url of urls) {
   const doc = documents.get(new URL(url).pathname);
   const header = all(doc, node => node.tagName === 'header' && (attr(node, 'class') || '').includes('site-header'))[0];
   const path = new URL(url).pathname;
-  const bookHref = path === '/' || path === '/nl/' ? '#book' : (path.startsWith('/nl/') ? '/nl/#book' : '/#book');
+  const bookHref = path === '/' || path === '/nl/' ? '#book' : (path.startsWith('/nl/') ? '/nl/between-doors/' : '/between-doors/');
   assert(header && all(header, node => node.tagName === 'a' && attr(node, 'href') === bookHref).length >= 1, 'Book chapter missing from the main navigation: ' + url);
   assert(!htmlIncludesMobileBook(header), 'Mobile Book link should not sit next to Index: ' + url);
-  assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'Only the Between Doors page accepts form submissions.');
+  if (!['/between-doors/', '/nl/between-doors/'].includes(path)) assert.equal(all(doc, node => node.tagName === 'form', true).length, 0, 'Only the Between Doors page accepts form submissions.');
 }
 console.log('Checked the Between Doors book page, thank-you page and main navigation.');
 
@@ -178,7 +178,7 @@ console.log('Checked the Between Doors book page, thank-you page and main naviga
   for (const path of ['between-doors/thank-you/index.html', 'between-doors/bedankt/index.html', 'nl/between-doors/index.html', 'nl/between-doors/bedankt/index.html']) {
     const html = await read(resolve(out, path));
     const doc = parse(html);
-    assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js'), 'Only the first-party language script is allowed on the Between Doors pages: ' + path);
+    assert(all(doc, node => node.tagName === 'script', true).every(node => attr(node, 'src') === '/lang.js' || attr(node, 'type') === 'application/ld+json'), 'Only the first-party language script or JSON-LD is allowed on the Between Doors pages: ' + path);
     for (const image of all(doc, node => node.tagName === 'img')) await access(resolve(out, '.' + attr(image, 'src')));
   }
   for (const [en, nl] of pairs) {

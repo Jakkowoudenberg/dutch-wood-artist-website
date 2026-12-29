@@ -89,7 +89,7 @@ function normalizeImages(doc, story = false) {
       const hiddenCover = hasClass(node, 'bg') || hasClass(node, 'logo');
       setAttr(node, 'loading', first && !hiddenCover ? 'eager' : 'lazy');
       if (first && !hiddenCover) { setAttr(node, 'fetchpriority', 'high'); first = false; }
-      setAttr(node, 'decoding', 'async');
+      setAttr(node, 'decoding', attr(node, 'fetchpriority') === 'high' ? 'sync' : 'async');
     }
   });
 }
@@ -177,7 +177,7 @@ function metadata(page) {
 
 if (!nl) await rm(out, { recursive: true, force: true });
 await mkdir(resolve(out, 'assets'), { recursive: true });
-const css = serialize(find(parse(await readFile(resolve(root, 'index.html'), 'utf8')), node => node.tagName === 'style'));
+const css = await readFile(resolve(root, 'assets/site.css'), 'utf8');
 const storyCss = await readFile(resolve(root, 'seo/story.css'), 'utf8');
 async function stylesheet(name, content) {
   const path = `/assets/${name}.${createHash('sha256').update(content).digest('hex').slice(0, 12)}.css`;
@@ -193,7 +193,7 @@ await writeFile(resolve(out, '.' + galleryJsPath), galleryJs);
 function configureHead(doc, page) {
   const head = find(doc, node => node.tagName === 'head');
   for (const node of [...head.childNodes]) {
-    if (node.tagName === 'title' || node.tagName === 'style' ||
+    if (node.tagName === 'title' || node.tagName === 'style' || (node.tagName === 'link' && attr(node, 'rel') === 'stylesheet' && attr(node, 'href') === '/assets/site.css') ||
       (node.tagName === 'link' && attr(node, 'rel') === 'canonical') ||
       (node.tagName === 'meta' && (['description', 'robots'].includes(attr(node, 'name')) || (attr(node, 'name') || '').startsWith('twitter:') || (attr(node, 'property') || '').startsWith('og:'))) ||
       (node.tagName === 'script' && attr(node, 'type') === 'application/ld+json')) remove(node);
@@ -232,14 +232,14 @@ remove(find(headerDoc, node => attr(node, 'id') === 'open-index'));
 walk(headerDoc, node => {
   const chapter = attr(node, 'data-chapter');
   if (chapter) {
-    const path = prefix + ({ artist: '/artist/', commissions: '/art-floors/', news: '/#news', contact: '/contact/' }[chapter] || '/#' + chapter);
+    const path = prefix + ({ artist: '/artist/', commissions: '/art-floors/', book: '/between-doors/', contact: '/contact/' }[chapter] || '/#' + chapter);
     setAttr(node, 'href', path);
     removeAttr(node, 'data-chapter');
   }
 });
 normalizeImages(headerDoc);
 const header = serialize(headerDoc);
-const footer = `<footer class="story-footer"><nav aria-label="${t('Explore Dutch Wood Artist', 'Ontdek Dutch Wood Artist')}">${pages.map(page => `<a href="${page.path}">${escape(page.label)}</a>`).join('')}<a href="${prefix}/">${t('Explore the gallery', 'Ontdek de galerij')}</a><a href="${nl ? '/nl/privacy.html' : '/privacy.html'}">${t('Privacy', 'Privacyverklaring')}</a></nav><p>Jakko Woudenberg · Dutch Wood Artist® · ${t('Schagen, The Netherlands', 'Schagen, Nederland')}</p></footer>`;
+const footer = `<footer class="story-footer"><div class="story-footer-inner"><nav aria-label="${t('Explore Dutch Wood Artist', 'Ontdek Dutch Wood Artist')}">${pages.map(page => `<a href="${page.path}">${escape(page.label)}</a>`).join('')}<a href="${prefix}/between-doors/">${t('Between Doors (book)', 'Between Doors (boek)')}</a><a href="${nl ? '/nl/privacy.html' : '/privacy.html'}">${t('Privacy policy', 'Privacyverklaring')}</a></nav><div class="story-footer-meta"><span>Jakko Woudenberg · Dutch Wood Artist® · ${t('Schagen, The Netherlands', 'Schagen, Nederland')}</span><a href="${prefix}/">${t('Explore the gallery', 'Ontdek de galerij')}</a></div></div></footer>`;
 
 for (const page of pages) {
   const content = parseFragment(stories[page.key]);
@@ -254,7 +254,7 @@ for (const page of pages) {
   }
   walk(content, node => { if (node.tagName === 'h3') node.tagName = node.nodeName = 'h2'; });
   if (page.key === 'commissions') appendHtml(content, `<section id="why">${stories.why}</section>`);
-  if (page.key === 'inssaei') appendHtml(content, `<section id="photographs"><h2>${t('Photographs', 'Foto’s')}</h2><p class="eyebrow">${t('INSSAEI · Krinkels HQ, Breda', 'INSSAEI · Hoofdkantoor Krinkels, Breda')}</p>${['03', '04', '01', '05', '06', '07'].map(n => `<figure><img src="/images/Krinkels_${n}_Robbert_Vogtlander.jpg" alt="${t('INSSAEI at Krinkels, photograph ', 'INSSAEI bij Krinkels, foto ')}${n}"><figcaption>© Robbert Vogtlander</figcaption></figure>`).join('')}</section>`);
+  if (page.key === 'inssaei') appendHtml(content, `<section id="photographs"><h2>${t('Photographs', 'Foto’s')}</h2><p class="eyebrow">${t('INSSAEI · Krinkels HQ, Breda', 'INSSAEI · Hoofdkantoor Krinkels, Breda')}</p>${['03', '04', '01', '05', '06', '07'].map(n => `<figure><img src="/images/Krinkels_${n}_Robbert_Vogtlander.webp" alt="${t('INSSAEI at Krinkels, photograph ', 'INSSAEI bij Krinkels, foto ')}${n}"><figcaption>© Robbert Vogtlander</figcaption></figure>`).join('')}</section>`);
   const related = ({
     manifesto: [['/art-floors/#why', t('Why the work exists', 'Waarom het werk bestaat')]],
     artist: [['/manifesto/', t('Read the manifesto', 'Lees het manifest')]],
@@ -270,7 +270,7 @@ for (const page of pages) {
   configureHead(doc, page);
   const head = find(doc, node => node.tagName === 'head');
   appendHtml(head, `<link rel="stylesheet" href="${storyCssPath}">`);
-  const html = `<!doctype html><html lang="${lang}" class="story-page">${serializeOuter(head)}<body><a class="skip-link" href="#story">${t('Skip to the story', 'Ga direct naar het verhaal')}</a>${header}<main class="story-shell" id="story"><nav class="story-breadcrumb" aria-label="${t('Breadcrumb', 'Kruimelpad')}"><a href="${prefix}/">Dutch Wood Artist</a><span aria-hidden="true">/</span><span aria-current="page">${escape(page.label)}</span></nav><article class="reader-content story-article">${serialize(content)}</article><div class="reader-related"><a class="text-link" href="${prefix}/#${page.chapter}">← ${t('Back to the work', 'Terug naar het werk')}</a></div></main>${footer}</body></html>`;
+  const html = `<!doctype html><html lang="${lang}" class="story-page">${serializeOuter(head)}<body><a class="skip-link" href="#story">${t('Skip to the story', 'Ga direct naar het verhaal')}</a>${header}<main class="story-main" id="story"><div class="story-breadcrumb"><a class="story-back" href="${prefix}/#${page.chapter}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg>${t('Back to the gallery', 'Terug naar de galerij')}</a><span class="story-context">${escape(page.label)}</span></div><article class="reader-content story-article">${serialize(content)}</article></main>${footer}</body></html>`;
   const file = resolve(out, '.' + page.path, 'index.html');
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);

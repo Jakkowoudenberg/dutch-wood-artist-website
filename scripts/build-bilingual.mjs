@@ -65,7 +65,7 @@ for (const [en, nl] of pairs) {
   await writeFile(file, html);
 }
 
-const sitemapPairs = pairs.filter(([en]) => !['/privacy.html', '/between-doors/thank-you/', '/between-doors/'].includes(en));
+const sitemapPairs = pairs.filter(([en]) => !['/privacy.html', '/between-doors/thank-you/'].includes(en));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapPairs.flatMap(([en, nl]) => [en, nl].map(path => `  <url><loc>${origin + path}</loc><xhtml:link rel="alternate" hreflang="en" href="${origin + en}"/><xhtml:link rel="alternate" hreflang="nl" href="${origin + nl}"/></url>`)).join('\n')}\n</urlset>\n`;
 await writeFile(resolve(out, 'sitemap.xml'), sitemap);
 
@@ -87,10 +87,15 @@ await cp(resolve(root, 'lang.js'), resolve(out, 'lang.js'));
       else if (entry.name.endsWith('.html')) yield full;
     }
   }
+  const assetFiles = await readdir(resolve(out, 'assets'));
+  const hashedSiteCss = '/assets/' + assetFiles.find(f => /^site\.[a-f0-9]+\.css$/.test(f));
+  const hashedStoryCss = '/assets/' + assetFiles.find(f => /^story\.[a-f0-9]+\.css$/.test(f));
   for await (const file of htmlFiles(out)) {
     let html = await readFile(file, 'utf8');
-    if (html.includes('src="/lang.js"') || !html.includes('</body>')) continue;
-    html = html.replace('</body>', '<script src="/lang.js" defer></script></body>');
-    await writeFile(file, html);
+    let changed = false;
+    if (html.includes('href="/assets/site.css"')) { html = html.replaceAll('href="/assets/site.css"', 'href="' + hashedSiteCss + '"'); changed = true; }
+    if (html.includes('href="/assets/story.css"')) { html = html.replaceAll('href="/assets/story.css"', 'href="' + hashedStoryCss + '"'); changed = true; }
+    if (!html.includes('src="/lang.js"') && html.includes('</body>')) { html = html.replace('</body>', '<script src="/lang.js" defer></script></body>'); changed = true; }
+    if (changed) await writeFile(file, html);
   }
 }
