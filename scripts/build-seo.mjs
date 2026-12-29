@@ -228,7 +228,15 @@ function configureHead(doc, page) {
 }
 
 const headerDoc = parseFragment(serializeOuter(find(sourceDoc, node => node.tagName === 'header')));
-remove(find(headerDoc, node => attr(node, 'id') === 'open-index'));
+{
+  const openBtn = find(headerDoc, node => attr(node, 'id') === 'open-index');
+  const subMenuItems = nl
+    ? [['01', '/nl/#introduction', 'Introductie'], ['02', '/nl/work/inssaei/', 'INSSAEI'], ['03', '/nl/work/the-night-watch-in-wood/', 'De Nachtwacht in Hout'], ['04', '/nl/artist/', 'De kunstenaar'], ['05', '/nl/art-floors/', 'Opdrachten'], ['06', '/nl/#projects', 'Projecten & concepten'], ['07', '/nl/between-doors/', 'Het boek — Between Doors'], ['08', '/nl/contact/', 'Contact']]
+    : [['01', '/#introduction', 'Introduction'], ['02', '/work/inssaei/', 'INSSAEI'], ['03', '/work/the-night-watch-in-wood/', 'The Night Watch in Wood'], ['04', '/artist/', 'The artist'], ['05', '/art-floors/', 'Commissions'], ['06', '/#projects', 'Projects & concepts'], ['07', '/between-doors/', 'The book — Between Doors'], ['08', '/contact/', 'Contact']];
+  const subMenuFrag = parseFragment(`<details class="sub-menu"><summary class="index-toggle">Menu <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary><div class="sub-menu-panel"><nav class="sub-menu-links" aria-label="${t('Mobile navigation', 'Mobiele navigatie')}">${subMenuItems.map(([n, h, l]) => `<a href="${h}"><span>${n}</span>${l}</a>`).join('')}</nav><div class="sub-menu-foot"><span>Schagen, NL</span><a href="${nl ? '/nl/privacy.html' : '/privacy.html'}">${t('Privacy policy', 'Privacyverklaring')}</a></div></div></details>`).childNodes[0];
+  subMenuFrag.parentNode = openBtn.parentNode;
+  openBtn.parentNode.childNodes.splice(openBtn.parentNode.childNodes.indexOf(openBtn), 1, subMenuFrag);
+}
 walk(headerDoc, node => {
   const chapter = attr(node, 'data-chapter');
   if (chapter) {

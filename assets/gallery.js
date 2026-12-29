@@ -4,7 +4,7 @@
   var reader=document.getElementById('reader'),readerScroll=document.getElementById('reader-scroll'),readerContent=document.getElementById('reader-content');
   var indexDialog=document.getElementById('index-dialog'),archive=document.getElementById('original-stories').content;
   var current=0,currentStory=null,readerPushed=false,skipCloseHistory=false,opener=null,scrollTimer,programmaticUntil=0;
-  var positions=new Map(),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var positions=new Map(),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)'),mobileQuery=window.matchMedia('(max-width: 900px)');
   var nl=document.documentElement.lang==='nl';
   var titles={
     manifesto:'Manifesto',
@@ -40,7 +40,8 @@
   function setState(i){
     current=Math.max(0,Math.min(chapters.length-1,i));
     document.body.dataset.firstChapter=current===0?'true':'false';
-    chapters.forEach(function(ch,j){ch.inert=j!==current;});
+    var vertical=mobileQuery.matches;
+    chapters.forEach(function(ch,j){ch.inert=vertical?false:j!==current;});
     document.getElementById('chapter-count').textContent=String(current+1).padStart(2,'0')+' / '+String(chapters.length).padStart(2,'0');
     document.getElementById('chapter-name').textContent=chapters[current].dataset.label;
     document.getElementById('previous').disabled=current===0;
@@ -55,7 +56,11 @@
   }
   function navigate(i,push,smooth){
     i=Math.max(0,Math.min(chapters.length-1,i));setState(i);programmaticUntil=Date.now()+900;
-    gallery.scrollTo({left:gallery.clientWidth*i,behavior:smooth&&!reduceMotion.matches?'smooth':'instant'});
+    if(mobileQuery.matches){
+      if(i>0||smooth)chapters[i].scrollIntoView({behavior:smooth&&!reduceMotion.matches?'smooth':'auto',block:'start'});
+    }else{
+      gallery.scrollTo({left:gallery.clientWidth*i,behavior:smooth&&!reduceMotion.matches?'smooth':'instant'});
+    }
     if(push&&location.hash!==baseHash())history.pushState(null,'',baseHash());
     if(indexDialog.open)indexDialog.close();
   }
@@ -117,10 +122,23 @@
   document.getElementById('close-index').addEventListener('click',function(){indexDialog.close();});
   [reader,indexDialog].forEach(function(dialog){dialog.addEventListener('click',function(e){var r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();});});
   gallery.addEventListener('scroll',function(){
+    if(mobileQuery.matches)return;
     clearTimeout(scrollTimer);scrollTimer=setTimeout(function(){if(reader.open)return;var i=Math.round(gallery.scrollLeft/gallery.clientWidth);if(i!==current){setState(i);history.replaceState(null,'',baseHash());}},Math.max(160,programmaticUntil-Date.now()+30));
   },{passive:true});
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      if(!mobileQuery.matches||Date.now()<programmaticUntil||reader.open)return;
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var i=chapters.indexOf(entry.target);
+          if(i>=0&&i!==current)setState(i);
+        }
+      });
+    },{rootMargin:'-30% 0px -55% 0px',threshold:0});
+    chapters.forEach(function(ch){observer.observe(ch);});
+  }
   document.addEventListener('keydown',function(e){
-    if(reader.open||indexDialog.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(mobileQuery.matches||reader.open||indexDialog.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
     if(e.key==='ArrowRight'){e.preventDefault();navigate(current+1,true,true);}
     else if(e.key==='ArrowLeft'){e.preventDefault();navigate(current-1,true,true);}
     else if(e.key==='Home'){e.preventDefault();navigate(0,true,true);}
@@ -136,7 +154,7 @@
     cancelAnimationFrame(resizeFrame);
     resizeFrame=requestAnimationFrame(function(){
       fitViewport();clearTimeout(resizeTimer);
-      resizeTimer=setTimeout(function(){navigate(current,false,false);},120);
+      resizeTimer=setTimeout(function(){setState(current);if(!mobileQuery.matches)navigate(current,false,false);},120);
     });
   }
   fitViewport();
